@@ -1,0 +1,6 @@
+import { LoginPage } from "@/components/login-page";
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Admin login" };
+export default function Page() {
+  return <LoginPage portal="admin" />;
+}

@@ -1,0 +1,18 @@
+import type { MetadataRoute } from "next";
+import { services, publicPages } from "@/lib/content";
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = process.env.NEXTAUTH_URL ?? "http://localhost:3000";
+  return [
+    "",
+    "services",
+    "contact",
+    "faq",
+    "blog",
+    ...Object.keys(publicPages),
+    ...services.map((s) => "services/" + s[0]),
+  ].map((p) => ({
+    url: base + "/" + p,
+    changeFrequency: "weekly",
+    priority: p === "" ? 1 : 0.7,
+  }));
+}

@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+.env.local
+postgres-data
+*.tsbuildinfo
+playwright-report
+test-results
+
+# Local secrets, generated previews, and machine-specific files
+.env.*
+!.env.example
+artifacts/
+.DS_Store
+*.log
+.vercel/
