@@ -1,126 +1,37 @@
 "use client";
-
 import { useState } from "react";
-import Link from "next/link";
-import {
-  Truck,
-  Package,
-  BriefcaseBusiness,
-  ShieldCheck,
-  ArrowUpRight,
-  Route,
-  LockKeyhole,
-} from "lucide-react";
+import { UserRound, UsersRound, ShieldCheck } from "lucide-react";
 import { AuthForm } from "./forms";
-
+import { LoginFrame, type LoginRole } from "./login-frame";
+import styles from "./login-page.module.css";
 const roles = [
-  {
-    id: "customer",
-    label: "Customer",
-    icon: Package,
-    title: "Your shipments.\nOne simple space.",
-    description: "Track your deliveries and stay close to every update.",
-    tag: "YOUR DELIVERY COMPANION",
-  },
-  {
-    id: "employee",
-    label: "Employee",
-    icon: BriefcaseBusiness,
-    title: "Your workday.\nReady to move.",
-    description: "Access your assigned work, shipments and daily operations.",
-    tag: "YOUR OPERATIONS COMPANION",
-  },
-  {
-    id: "admin",
-    label: "Admin",
-    icon: ShieldCheck,
-    title: "Your business.\nA clearer view.",
-    description: "Manage your team, deliveries and business from one place.",
-    tag: "YOUR BUSINESS COMPANION",
-  },
+  { id: "customer", label: "Customer", icon: UserRound },
+  { id: "employee", label: "Employee", icon: UsersRound },
+  { id: "admin", label: "Admin", icon: ShieldCheck },
 ] as const;
-
 export function MobileLogin() {
-  const [selected, setSelected] = useState(0);
-  const role = roles[selected];
+  const [role, setRole] = useState<LoginRole>("customer");
   return (
-    <div className="connect-login">
-      <header className="connect-brand">
-        <span className="connect-mark">
-          <Truck size={25} />
-        </span>
-        <span>
-          SARAN<small>SPEED WAYS</small>
-        </span>
-        <span className="connect-edition">CONNECT</span>
-      </header>
-      <section className="connect-hero">
-        <span className="connect-eyebrow">{role.tag}</span>
-        <h1>
-          {role.title.split("\n").map((line, index) => (
-            <span key={line}>
-              {line}
-              {index === 0 && <br />}
-            </span>
-          ))}
-        </h1>
-        <p>{role.description}</p>
-        <div className="connect-route-art" aria-hidden="true">
-          <span className="route-point">
-            <Package size={19} />
-          </span>
-          <span className="route-dashes" />
-          <span className="route-truck">
-            <Truck size={33} />
-          </span>
-          <span className="route-dashes" />
-          <span className="route-point destination">
-            <Route size={21} />
-          </span>
-          <span className="route-caption">FROM HERE. TO EVERYWHERE.</span>
-        </div>
-      </section>
-      <section className="connect-login-card" aria-labelledby="signin-title">
-        <div className="connect-card-heading">
-          <div>
-            <span className="connect-eyebrow">LET’S GET YOU IN</span>
-            <h2 id="signin-title">Welcome back</h2>
-          </div>
-          <span className="connect-lock">
-            <LockKeyhole size={21} />
-          </span>
-        </div>
-        <div className="connect-roles" aria-label="Choose your login">
-          {roles.map((item, index) => (
+    <LoginFrame
+      portal={role}
+      native
+      navigation={
+        <div className={styles.portals} aria-label="Choose your login">
+          {roles.map(({ id, label, icon: Icon }) => (
             <button
-              key={item.id}
+              key={id}
               type="button"
-              aria-pressed={selected === index}
-              onClick={() => setSelected(index)}
+              aria-pressed={role === id}
+              onClick={() => setRole(id)}
             >
-              <item.icon size={18} />
-              <span>{item.label}</span>
+              <Icon size={21} aria-hidden="true" />
+              {label}
             </button>
           ))}
         </div>
-        <p className="connect-form-caption">
-          Sign in with your {role.label.toLowerCase()} account.
-        </p>
-        <AuthForm key={role.id} mode="login" callbackUrl="/app/tracking" />
-        <div className="connect-login-links">
-          {selected === 0 && (
-            <Link href="/register">
-              Create account <ArrowUpRight size={14} />
-            </Link>
-          )}
-        </div>
-        <p className="connect-access-note">
-          <ShieldCheck size={14} /> Your account determines your workspace.
-        </p>
-      </section>
-      <footer className="connect-footer">
-        SARAN SPEED WAYS <span>•</span> Made for the road ahead.
-      </footer>
-    </div>
+      }
+    >
+      <AuthForm key={role} mode="login" callbackUrl="/app/tracking" />
+    </LoginFrame>
   );
 }

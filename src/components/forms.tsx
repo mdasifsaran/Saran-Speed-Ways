@@ -219,7 +219,7 @@ export function AuthForm({
             type="email"
             required
             autoComplete="email"
-            placeholder="you@example.com"
+            placeholder="Enter your email address"
             autoCapitalize="none"
             spellCheck={false}
           />
