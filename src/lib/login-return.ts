@@ -37,8 +37,7 @@ export function trackingReturnPath(value?: string): string | undefined {
   return undefined;
 }
 export function loginDestination(role: string, next?: string) {
-  if (role === "CUSTOMER")
-    return trackingReturnPath(next) ?? homeTrackingPath();
+  if (role === "CUSTOMER") return trackingReturnPath(next) ?? "/app/tracking";
   return ["SUPER_ADMIN", "ADMIN"].includes(role)
     ? "/admin/dashboard"
     : "/employee/dashboard";

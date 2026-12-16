@@ -8,8 +8,7 @@ export async function requirePortalUser() {
   const user = await currentUser();
   const h = await headers();
   const native = h.get("user-agent")?.includes("SaranAndroid/");
-  if (user?.role === "CUSTOMER")
-    redirect(native ? "/app/tracking" : "/#shipment-tracking");
+  if (user?.role === "CUSTOMER") redirect("/app/tracking");
   const portal = h.get("x-portal");
   if (!user)
     redirect(native ? "/app" : portal ? `/${portal}/login` : "/customer/login");

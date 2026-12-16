@@ -9,9 +9,9 @@ describe("tracking login return", () => {
     );
     expect(trackingReturnPath("/tracking")).toBe("/#shipment-tracking");
   });
-  it("sends customers home and staff to their authorized dashboard", () => {
+  it("sends customers and staff to their authorized dashboards", () => {
     expect(loginDestination("CUSTOMER", "/admin/dashboard")).toBe(
-      "/#shipment-tracking",
+      "/app/tracking",
     );
     expect(loginDestination("CUSTOMER", "/tracking?number=LR-7")).toBe(
       "/?tracking=LR-7#shipment-tracking",

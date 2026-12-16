@@ -19,6 +19,9 @@ export function AdminShell({
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const customer = user.role === "CUSTOMER";
+  const admin = ["SUPER_ADMIN", "ADMIN"].includes(user.role);
+  const home = customer ? "/app/tracking" : "/portal/dashboard";
   const initials = user.name
     .split(" ")
     .filter(Boolean)
@@ -42,12 +45,18 @@ export function AdminShell({
       />
       <aside
         className={styles.sidebar}
-        id="admin-navigation"
-        aria-label="Admin navigation"
+        id="workspace-navigation"
+        aria-label={
+          customer
+            ? "Customer navigation"
+            : admin
+              ? "Admin navigation"
+              : "Employee navigation"
+        }
       >
         <Link
           className={styles.brand}
-          href="/portal/dashboard"
+          href={home}
           aria-label="Saran Speed Ways dashboard"
         >
           <span className={styles.brandMark}>
@@ -60,7 +69,13 @@ export function AdminShell({
           </strong>
           <small>TRANSPORT &amp; LOGISTICS</small>
         </Link>
-        <p className={styles.sideLabel}>ADMIN CONTROL</p>
+        <p className={styles.sideLabel}>
+          {customer
+            ? "CUSTOMER SPACE"
+            : admin
+              ? "ADMIN CONTROL"
+              : "EMPLOYEE WORKSPACE"}
+        </p>
         <nav className={styles.navigation} onClick={() => setMobileOpen(false)}>
           {navigation}
         </nav>
@@ -72,7 +87,7 @@ export function AdminShell({
             <button
               className={`${styles.iconButton} ${styles.desktopToggle}`}
               aria-label={collapsed ? "Show navigation" : "Hide navigation"}
-              aria-controls="admin-navigation"
+              aria-controls="workspace-navigation"
               aria-expanded={!collapsed}
               onClick={() => setCollapsed(!collapsed)}
             >
@@ -81,7 +96,7 @@ export function AdminShell({
             <button
               className={`${styles.iconButton} ${styles.mobileToggle}`}
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-              aria-controls="admin-navigation"
+              aria-controls="workspace-navigation"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(!mobileOpen)}
             >
@@ -98,7 +113,9 @@ export function AdminShell({
               </Link>
             )}
             <Link
-              href="/portal/notifications"
+              href={
+                customer ? "/app/tracking#updates" : "/portal/notifications"
+              }
               className={styles.notification}
               aria-label="View notifications"
             >
@@ -111,7 +128,11 @@ export function AdminShell({
                 <ChevronDown size={15} />
               </summary>
               <div className={styles.profileMenu}>
-                <Link href="/portal/profile">My profile</Link>
+                <Link
+                  href={customer ? "/app/tracking#account" : "/portal/profile"}
+                >
+                  My profile
+                </Link>
                 <Logout mobile={native} />
               </div>
             </details>
