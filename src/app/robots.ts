@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,7 +16,6 @@ export default function robots(): MetadataRoute.Robots {
         "/reset-password",
       ],
     },
-    sitemap:
-      (process.env.NEXTAUTH_URL ?? "http://localhost:3000") + "/sitemap.xml",
+    sitemap: siteUrl() + "/sitemap.xml",
   };
 }

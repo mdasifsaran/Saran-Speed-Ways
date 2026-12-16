@@ -1,3 +1,4 @@
+import { publicRead } from "@/lib/public-content";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 export async function generateMetadata({
@@ -5,9 +6,15 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const b = await db.blog.findFirst({
-    where: { slug: (await params).slug, status: "PUBLISHED" },
-  });
+  const { slug } = await params;
+  const b = await publicRead(
+    "blog/[slug]:blog",
+    () =>
+      db.blog.findFirst({
+        where: { slug: slug, status: "PUBLISHED" },
+      }),
+    null,
+  );
   return { title: b?.title, description: b?.description };
 }
 export default async function Page({
@@ -15,9 +22,15 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const b = await db.blog.findFirst({
-    where: { slug: (await params).slug, status: "PUBLISHED" },
-  });
+  const { slug } = await params;
+  const b = await publicRead(
+    "blog/[slug]:blog",
+    () =>
+      db.blog.findFirst({
+        where: { slug: slug, status: "PUBLISHED" },
+      }),
+    null,
+  );
   if (!b) notFound();
   return (
     <section className="section white">

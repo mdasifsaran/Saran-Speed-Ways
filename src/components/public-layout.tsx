@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { publicRead } from "@/lib/public-content";
 import { currentUser } from "@/lib/auth";
 import { loginDestination } from "@/lib/login-return";
 import { Logout } from "./forms";
@@ -67,7 +68,7 @@ export function Logo({ branded = false }: { branded?: boolean }) {
   );
 }
 export async function Header() {
-  const user = await currentUser();
+  const user = await publicRead("public-session", currentUser, null);
   const accountHref = user ? loginDestination(user.role) : "/login";
   const accountLabel = !user
     ? "Login"

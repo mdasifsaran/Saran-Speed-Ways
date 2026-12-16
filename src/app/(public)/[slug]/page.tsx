@@ -1,3 +1,4 @@
+import { publicRead } from "@/lib/public-content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publicPages } from "@/lib/content";
@@ -20,13 +21,22 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const cms = await db.websiteContent.findFirst({
-      where: { slug, status: "PUBLISHED" },
-    }),
+  const cms = await publicRead(
+      "[slug]:websiteContent",
+      () =>
+        db.websiteContent.findFirst({
+          where: { slug, status: "PUBLISHED" },
+        }),
+      null,
+    ),
     content = cms ?? publicPages[slug];
   if (!content) notFound();
   const branches = ["branches", "network", "locations"].includes(slug)
-    ? await db.branch.findMany({ where: { status: "ACTIVE" } })
+    ? await publicRead(
+        "[slug]:branch",
+        () => db.branch.findMany({ where: { status: "ACTIVE" } }),
+        [],
+      )
     : [];
   return (
     <>

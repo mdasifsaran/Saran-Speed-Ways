@@ -1,13 +1,19 @@
+import { publicRead } from "@/lib/public-content";
 import Link from "next/link";
 import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "News & insights" };
 export default async function Page() {
-  const posts = await db.blog.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { createdAt: "desc" },
-    take: 30,
-  });
+  const posts = await publicRead(
+    "blog:blog",
+    () =>
+      db.blog.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: { createdAt: "desc" },
+        take: 30,
+      }),
+    [],
+  );
   return (
     <section className="section">
       <div className="container">

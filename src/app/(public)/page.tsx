@@ -1,3 +1,4 @@
+import { publicRead } from "@/lib/public-content";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { TruckScene } from "@/components/truck-scene";
@@ -30,12 +31,26 @@ export default async function Home({
       ? query.tracking.trim().slice(0, 60)
       : "";
   const [content, testimonials, faqs, user] = await Promise.all([
-    db.websiteContent.findFirst({
-      where: { slug: "home", status: "PUBLISHED" },
-    }),
-    db.testimonial.findMany({ where: { status: "PUBLISHED" }, take: 3 }),
-    db.fAQ.findMany({ where: { status: "PUBLISHED" }, take: 5 }),
-    currentUser(),
+    publicRead(
+      ".:websiteContent",
+      () =>
+        db.websiteContent.findFirst({
+          where: { slug: "home", status: "PUBLISHED" },
+        }),
+      null,
+    ),
+    publicRead(
+      ".:testimonial",
+      () =>
+        db.testimonial.findMany({ where: { status: "PUBLISHED" }, take: 3 }),
+      [],
+    ),
+    publicRead(
+      ".:fAQ",
+      () => db.fAQ.findMany({ where: { status: "PUBLISHED" }, take: 5 }),
+      [],
+    ),
+    publicRead("public-session", currentUser, null),
   ]);
   return (
     <>

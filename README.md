@@ -98,7 +98,17 @@ No external credentials were supplied. No remote integration is represented as t
 5. Complete the outstanding requirements in `DEVELOPMENT_PROGRESS.md`, provide approved company/legal content and test external integrations in sandbox environments.
 6. Test backup restoration, access isolation, logging, monitoring, throttling and payment reconciliation before business launch.
 
-No deployment or remote publication was performed.
+### Vercel runtime configuration
+
+For this deployment, configure `NEXTAUTH_URL=https://saran-speed-ways.vercel.app`, a generated `NEXTAUTH_SECRET`, and a hosted PostgreSQL `DATABASE_URL`. A connection to `localhost` or `127.0.0.1` points at the Vercel container, not this development machine. Do not copy the local database URL or local administrator password into a public file.
+
+When Vercel exposes its system variables, missing/localhost auth URLs are corrected in server code using the production domain (`VERCEL_PROJECT_PRODUCTION_URL`) or the preview deployment (`VERCEL_URL`). Explicit custom domains are preserved. Request Host headers are not used to choose the trusted origin. The same origin is used for authentication, API origin checks, metadata and password-recovery links.
+
+Optional public content reads tolerate missing database configuration, connection failures and unapplied CMS tables, using the existing built-in page copy. Server logs record safe diagnostic codes without connection strings. This keeps the marketing website readable; it does **not** create a production database or enable login, tracking, enquiries and admin operations without a working database and migrations. Private data and mutations remain protected and fail when their backing database is unavailable.
+
+To reproduce deployment failures locally after building, run `node --env-file=.env scripts/deployment-smoke.mjs`. It starts temporary local servers with missing/unreachable database settings and simulated Vercel domains; it does not change environment files or cloud settings.
+
+After configuring the hosted database, apply `npx prisma migrate deploy` and run the administrator seed from a trusted environment using the production database credentials. Database contents and users are not transferred by pushing the Git repository.
 
 ## Content
 

@@ -1,7 +1,8 @@
+import { siteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXTAUTH_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "SARAN SPEED WAYS | Transportation & Logistics",
     template: "%s | SARAN SPEED WAYS",

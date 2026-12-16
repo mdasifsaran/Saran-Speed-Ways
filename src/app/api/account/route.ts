@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createHash, randomBytes } from "node:crypto";
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
       await sendEmail(
         email,
         "Reset your SARAN SPEED WAYS password",
-        `${process.env.NEXTAUTH_URL}/reset-password?token=${token}`,
+        `${siteUrl()}/reset-password?token=${token}`,
       );
     }
     return NextResponse.json({

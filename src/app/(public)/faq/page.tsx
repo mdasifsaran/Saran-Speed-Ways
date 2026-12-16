@@ -1,8 +1,13 @@
+import { publicRead } from "@/lib/public-content";
 import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Frequently asked questions" };
 export default async function Page() {
-  const faqs = await db.fAQ.findMany({ where: { status: "PUBLISHED" } });
+  const faqs = await publicRead(
+    "faq:fAQ",
+    () => db.fAQ.findMany({ where: { status: "PUBLISHED" } }),
+    [],
+  );
   return (
     <section className="section">
       <div className="container faq">

@@ -1,3 +1,4 @@
+import { publicRead } from "@/lib/public-content";
 import {
   CalendarClock,
   Gauge,
@@ -131,9 +132,14 @@ function VehicleIllustration({ size }: { size: string }) {
   );
 }
 export default async function FleetPage() {
-  const cms = await db.websiteContent.findFirst({
-    where: { slug: "fleet", status: "PUBLISHED" },
-  });
+  const cms = await publicRead(
+    "fleet:websiteContent",
+    () =>
+      db.websiteContent.findFirst({
+        where: { slug: "fleet", status: "PUBLISHED" },
+      }),
+    null,
+  );
   return (
     <div className="marketing-page" data-page="fleet">
       <MarketingHero

@@ -1,3 +1,4 @@
+import { publicRead } from "@/lib/public-content";
 import {
   Eye,
   Handshake,
@@ -43,9 +44,14 @@ const values = [
   },
 ];
 export default async function AboutPage() {
-  const cms = await db.websiteContent.findFirst({
-    where: { slug: "about", status: "PUBLISHED" },
-  });
+  const cms = await publicRead(
+    "about:websiteContent",
+    () =>
+      db.websiteContent.findFirst({
+        where: { slug: "about", status: "PUBLISHED" },
+      }),
+    null,
+  );
   return (
     <div className="marketing-page" data-page="about">
       <MarketingHero

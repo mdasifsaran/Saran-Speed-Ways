@@ -1,3 +1,4 @@
+import { publicRead } from "@/lib/public-content";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -45,22 +46,32 @@ const coverage = [
 ];
 export default async function NetworkPage() {
   const [cms, branches] = await Promise.all([
-    db.websiteContent.findFirst({
-      where: { slug: "network", status: "PUBLISHED" },
-    }),
-    db.branch.findMany({
-      where: { status: "ACTIVE" },
-      select: {
-        id: true,
-        name: true,
-        address: true,
-        city: true,
-        state: true,
-        pin: true,
-        phone: true,
-      },
-      orderBy: [{ state: "asc" }, { city: "asc" }, { name: "asc" }],
-    }),
+    publicRead(
+      "network:websiteContent",
+      () =>
+        db.websiteContent.findFirst({
+          where: { slug: "network", status: "PUBLISHED" },
+        }),
+      null,
+    ),
+    publicRead(
+      "network:branch",
+      () =>
+        db.branch.findMany({
+          where: { status: "ACTIVE" },
+          select: {
+            id: true,
+            name: true,
+            address: true,
+            city: true,
+            state: true,
+            pin: true,
+            phone: true,
+          },
+          orderBy: [{ state: "asc" }, { city: "asc" }, { name: "asc" }],
+        }),
+      [],
+    ),
   ]);
   return (
     <div className="marketing-page" data-page="network">
