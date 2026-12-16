@@ -84,6 +84,10 @@ copyFileSync(
 );
 const digest = createHash("sha256").update(readFileSync(apk)).digest("hex");
 writeFileSync(apk + ".sha256", digest + "  Saran-Connect-1.1.0.apk\n");
+// Also expose the current APK directly in the project's file explorer.
+const projectApk = join(root, "Saran-Speed-Ways.apk");
+copyFileSync(apk, projectApk + ".tmp");
+renameSync(projectApk + ".tmp", projectApk);
 // Keep one clearly named, shareable APK outside the project. Every successful
 // build replaces it; signing keys and account credentials stay in artifacts.
 const shareDirectory =
@@ -94,6 +98,7 @@ const shareApk = join(shareDirectory, "Saran-Speed-Ways.apk");
 copyFileSync(apk, shareApk + ".tmp");
 renameSync(shareApk + ".tmp", shareApk);
 console.log("Signed APK: " + apk);
+console.log("Project APK: " + projectApk);
 console.log("APK to share: " + shareApk);
 console.log(
   "Back up the private signing files securely; updates must use the same key.",
