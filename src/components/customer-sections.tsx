@@ -195,40 +195,6 @@ export function CustomerUpdates({
     </section>
   );
 }
-export function CustomerAccount({
-  user,
-}: {
-  user: {
-    name: string;
-    email: string;
-    company: string | null;
-    phone: string | null;
-  };
-}) {
-  return (
-    <section className={styles.shipmentsCard}>
-      <h2>Your account</h2>
-      <p className={styles.cardDescription}>Your details, in one place.</p>
-      <dl className={styles.accountDetails}>
-        {[
-          ["Name", user.name],
-          ["Email", user.email],
-          ["Phone", user.phone || "Not provided"],
-          ["Company", user.company || "Not provided"],
-          ["Workspace", "Customer"],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <Link className={styles.customerHelp} href="/contact">
-        Need a hand? Contact our team <ArrowRight size={15} />
-      </Link>
-    </section>
-  );
-}
 export function CustomerBookingHistory({
   bookings,
 }: {
