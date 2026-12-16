@@ -16,7 +16,7 @@ export default async function Layout({
   const user = await currentUser();
   const h = await headers();
   const native = h.get("user-agent")?.includes("SaranAndroid/");
-  if (user?.role === "CUSTOMER") redirect("/app/tracking");
+  if (user?.role === "CUSTOMER") redirect("/app/dashboard");
   const portal = h.get("x-portal");
   if (!user)
     redirect(native ? "/app" : portal ? `/${portal}/login` : "/customer/login");

@@ -89,16 +89,16 @@ try {
     const customerGateway = await customer("/app");
     assert.equal(
       new URL(customerGateway.headers.get("location"), origin).pathname,
-      "/app/tracking",
+      "/app/dashboard",
     );
-    const customerSpace = await customer("/app/tracking");
+    const customerSpace = await customer("/app/dashboard");
     assert.equal(customerSpace.status, 200);
     assert.ok((await customerSpace.text()).includes("Your shipments"));
     assert.equal((await customer("/api/employees")).status, 403);
     const continued = await customer("/auth/continue");
     assert.equal(
       new URL(continued.headers.get("location"), origin).pathname,
-      "/app/tracking",
+      "/app/dashboard",
     );
     console.log(
       "PASS: native login entry, customer tracking workspace and admin routing.",

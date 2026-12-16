@@ -31,7 +31,7 @@ export function MobileLogin() {
         </div>
       }
     >
-      <AuthForm key={role} mode="login" callbackUrl="/app/tracking" />
+      <AuthForm key={role} mode="login" callbackUrl="/app/dashboard" />
     </LoginFrame>
   );
 }

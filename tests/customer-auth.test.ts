@@ -11,7 +11,7 @@ describe("tracking login return", () => {
   });
   it("sends customers and staff to their authorized dashboards", () => {
     expect(loginDestination("CUSTOMER", "/admin/dashboard")).toBe(
-      "/app/tracking",
+      "/app/dashboard",
     );
     expect(loginDestination("CUSTOMER", "/tracking?number=LR-7")).toBe(
       "/?tracking=LR-7#shipment-tracking",

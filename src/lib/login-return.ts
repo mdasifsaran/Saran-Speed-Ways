@@ -6,7 +6,7 @@ export function homeTrackingPath(number?: string) {
     "#shipment-tracking"
   );
 }
-// Accept only local tracking destinations, including older shared tracking links.
+// Accept only the customer overview and local tracking destinations.
 export function trackingReturnPath(value?: string): string | undefined {
   if (
     !value ||
@@ -17,6 +17,11 @@ export function trackingReturnPath(value?: string): string | undefined {
     return undefined;
   const url = new URL(value, "https://local.invalid");
   if (url.origin !== "https://local.invalid") return undefined;
+  if (
+    url.pathname === "/app/dashboard" &&
+    /^\/app\/dashboard(?:\?|#|$)/.test(value)
+  )
+    return "/app/dashboard";
   if (
     url.pathname === "/app/tracking" &&
     /^\/app\/tracking(?:\?|#|$)/.test(value)
@@ -37,7 +42,7 @@ export function trackingReturnPath(value?: string): string | undefined {
   return undefined;
 }
 export function loginDestination(role: string, next?: string) {
-  if (role === "CUSTOMER") return trackingReturnPath(next) ?? "/app/tracking";
+  if (role === "CUSTOMER") return trackingReturnPath(next) ?? "/app/dashboard";
   return ["SUPER_ADMIN", "ADMIN"].includes(role)
     ? "/admin/dashboard"
     : "/employee/dashboard";

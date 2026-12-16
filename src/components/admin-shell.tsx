@@ -21,7 +21,7 @@ export function AdminShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const customer = user.role === "CUSTOMER";
   const admin = ["SUPER_ADMIN", "ADMIN"].includes(user.role);
-  const home = customer ? "/app/tracking" : "/portal/dashboard";
+  const home = customer ? "/app/dashboard" : "/portal/dashboard";
   const initials = user.name
     .split(" ")
     .filter(Boolean)
@@ -113,9 +113,7 @@ export function AdminShell({
               </Link>
             )}
             <Link
-              href={
-                customer ? "/app/tracking#updates" : "/portal/notifications"
-              }
+              href={customer ? "/app/updates" : "/portal/notifications"}
               className={styles.notification}
               aria-label="View notifications"
             >
@@ -128,9 +126,7 @@ export function AdminShell({
                 <ChevronDown size={15} />
               </summary>
               <div className={styles.profileMenu}>
-                <Link
-                  href={customer ? "/app/tracking#account" : "/portal/profile"}
-                >
+                <Link href={customer ? "/app/account" : "/portal/profile"}>
                   My profile
                 </Link>
                 <Logout mobile={native} />

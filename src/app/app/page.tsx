@@ -6,6 +6,6 @@ import { MobileLogin } from "@/components/mobile-login";
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const user = await currentUser();
-  if (user) redirect(loginDestination(user.role, "/app/tracking"));
+  if (user) redirect(loginDestination(user.role, "/app/dashboard"));
   return <MobileLogin />;
 }

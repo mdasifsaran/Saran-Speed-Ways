@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
     ? loginDestination(
         user.role,
         req.nextUrl.searchParams.get("next") ??
-          (native ? "/app/tracking" : undefined),
+          (native ? "/app/dashboard" : undefined),
       )
     : native
       ? "/app"
