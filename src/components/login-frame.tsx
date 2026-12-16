@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Package, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MapPin, Package, ShieldCheck } from "lucide-react";
 import styles from "./login-page.module.css";
 
 export type LoginRole = "customer" | "employee" | "admin";
@@ -110,6 +110,10 @@ export function LoginFrame({
           </div>
         </aside>
         <section className={styles.panel} aria-labelledby="login-heading">
+          <Link href="/" className={styles.backButton}>
+            <ArrowLeft size={18} aria-hidden="true" />
+            Back to home
+          </Link>
           <span className={styles.panelEyebrow}>YOUR SARAN SPACE</span>
           <h1 id="login-heading">Welcome back!</h1>
           <p className={styles.description}>
