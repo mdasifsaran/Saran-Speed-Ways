@@ -5,8 +5,10 @@ import {
   writeFileSync,
   chmodSync,
   copyFileSync,
+  renameSync,
 } from "node:fs";
 import { resolve, join } from "node:path";
+import { homedir } from "node:os";
 import { randomBytes, createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 
@@ -82,7 +84,17 @@ copyFileSync(
 );
 const digest = createHash("sha256").update(readFileSync(apk)).digest("hex");
 writeFileSync(apk + ".sha256", digest + "  Saran-Connect-1.1.0.apk\n");
+// Keep one clearly named, shareable APK outside the project. Every successful
+// build replaces it; signing keys and account credentials stay in artifacts.
+const shareDirectory =
+  process.env.SSW_APK_SHARE_DIR ||
+  join(homedir(), "Desktop", "Saran Speed Ways APK");
+mkdirSync(shareDirectory, { recursive: true });
+const shareApk = join(shareDirectory, "Saran-Speed-Ways.apk");
+copyFileSync(apk, shareApk + ".tmp");
+renameSync(shareApk + ".tmp", shareApk);
 console.log("Signed APK: " + apk);
+console.log("APK to share: " + shareApk);
 console.log(
   "Back up the private signing files securely; updates must use the same key.",
 );
