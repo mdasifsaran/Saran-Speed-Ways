@@ -42,7 +42,7 @@ const links = [
   ["addresses", "Saved addresses", MapPin],
   ["support", "Support tickets", MessageSquare],
   ["notifications", "Notifications", Bell],
-  ["employees", "Employees", Users],
+  ["employees", "People and Sharing", Users],
   ["roles", "Roles & permissions", ShieldCheck],
   ["cms", "Website content", Globe],
   ["blogs", "Blog posts", BookOpen],

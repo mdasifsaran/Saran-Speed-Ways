@@ -17,7 +17,7 @@ export default async function Page({
     return (
       <>
         <Link href={"/portal/" + module} className="muted">
-          ← Back to {module}
+          ← Back to {module === "employees" ? "People and Sharing" : module}
         </Link>
         <h1 className="page-title">
           Create {module === "customers" ? "customer tracking" : "employee"}{" "}
@@ -66,7 +66,7 @@ export default async function Page({
   return (
     <>
       <Link href={"/portal/" + module} className="muted">
-        ← Back to {module}
+        ← Back to {module === "employees" ? "People and Sharing" : module}
       </Link>
       <h1 className="page-title">
         Add{" "}

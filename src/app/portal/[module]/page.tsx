@@ -145,7 +145,10 @@ export default async function Page({
     page = Math.max(1, Number(q.page) || 1),
     data = await records(module, actor, page, q.q);
   const title =
-    resources[module as ResourceName]?.title ?? module.replaceAll("-", " ");
+    module === "employees"
+      ? "People and Sharing"
+      : (resources[module as ResourceName]?.title ??
+        module.replaceAll("-", " "));
   const allowCreate =
     (module in resources ||
       ["bookings", "invoices", "payments", "employees"].includes(module) ||
@@ -164,10 +167,27 @@ export default async function Page({
         </div>
         {allowCreate && (
           <Link className="btn" href={"/portal/" + module + "/new"}>
-            + Add {module === "bookings" ? "booking" : "record"}
+            {module === "employees"
+              ? "+ Add person"
+              : "+ Add " + (module === "bookings" ? "booking" : "record")}
           </Link>
         )}
       </div>
+      {module === "employees" && (
+        <div className="card" style={{ marginBottom: 24 }}>
+          <h2>Your team, with the right access</h2>
+          <p className="muted">
+            Add a person, choose their role and generate login credentials
+            automatically. Copy or share the invitation with them. Open a person
+            to change access, deactivate their account or generate a replacement
+            password.
+          </p>
+          <p className="muted">
+            Passwords are shown only when generated. Team members can change
+            them in My profile.
+          </p>
+        </div>
+      )}
       {["bookings", "shipments"].includes(module) && (
         <form className="flex" style={{ maxWidth: 500, marginBottom: 24 }}>
           <input

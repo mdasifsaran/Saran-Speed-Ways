@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Copy, KeyRound, UserPlus, Check } from "lucide-react";
+import { Copy, KeyRound, UserPlus, Check, Share2 } from "lucide-react";
 import type { Options } from "@/lib/form-options";
 type Credentials = {
   email: string;
@@ -12,6 +12,22 @@ type Credentials = {
 };
 function CredentialCard({ value }: { value: Credentials }) {
   const [copied, setCopied] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const invitation = () =>
+    `SARAN SPEED WAYS — Your account\nLogin: ${window.location.origin}${value.loginPath}\nEmail: ${value.email}\nPassword: ${value.password}\nSign in and change your password in My profile. Please keep these details private.`;
+  async function copyInvitation() {
+    try {
+      await navigator.clipboard.writeText(invitation());
+      setCopied(true);
+      setFeedback(
+        "Invitation copied. Paste it into a private message to the account holder.",
+      );
+    } catch {
+      setFeedback(
+        "Clipboard is unavailable. Select and copy the login details above.",
+      );
+    }
+  }
   return (
     <section className="credential-card" aria-label="Generated credentials">
       <h2>
@@ -35,22 +51,45 @@ function CredentialCard({ value }: { value: Credentials }) {
         hashes. Employees can change their password from Profile after signing
         in.
       </p>
-      <button
-        className="btn secondary"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(
-              `Login: ${window.location.origin}${value.loginPath}\nEmail: ${value.email}\nPassword: ${value.password}`,
-            );
-            setCopied(true);
-          } catch {
-            setCopied(false);
-          }
-        }}
-      >
-        {copied ? <Check size={17} /> : <Copy size={17} />}{" "}
-        {copied ? "Copied" : "Copy credentials"}
-      </button>
+      <div className="flex" style={{ flexWrap: "wrap" }}>
+        <button
+          type="button"
+          className="btn secondary"
+          onClick={copyInvitation}
+        >
+          {copied ? <Check size={17} /> : <Copy size={17} />}
+          {copied ? "Copied" : "Copy credentials"}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={async () => {
+            if (!navigator.share) {
+              await copyInvitation();
+              return;
+            }
+            try {
+              await navigator.share({
+                title: "Saran Speed Ways account",
+                text: invitation(),
+              });
+              setFeedback("Invitation handed to your selected sharing app.");
+            } catch (error) {
+              if (error instanceof Error && error.name === "AbortError") return;
+              setFeedback(
+                "Sharing is unavailable. Use Copy credentials to forward the invitation.",
+              );
+            }
+          }}
+        >
+          <Share2 size={17} /> Share invitation
+        </button>
+      </div>
+      {feedback && (
+        <p className="muted spacer" role="status">
+          {feedback}
+        </p>
+      )}
     </section>
   );
 }

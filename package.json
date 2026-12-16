@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "prisma migrate deploy",
+    "db:connect:supabase": "node scripts/connect-supabase.mjs",
+    "db:bootstrap:supabase": "node scripts/build-supabase-bootstrap.mjs",
     "db:seed": "tsx prisma/seed.ts",
     "test:e2e": "node --env-file=.env node_modules/@playwright/test/cli.js test"
   },

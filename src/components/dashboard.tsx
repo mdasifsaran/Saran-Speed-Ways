@@ -103,12 +103,12 @@ export async function Dashboard({ user }: { user: Actor }) {
       </div>
       {["SUPER_ADMIN", "ADMIN"].includes(user.role) && (
         <div className="grid three admin-actions">
-          <Link className="card" href="/portal/employees/new">
+          <Link className="card" href="/portal/employees">
             <UserPlus size={25} />
             <div>
-              <h2>Employee access</h2>
+              <h2>People and Sharing</h2>
               <p className="muted">
-                Create employee credentials and assign a role and branch.
+                Create employee accounts, manage access and share login details.
               </p>
             </div>
           </Link>
