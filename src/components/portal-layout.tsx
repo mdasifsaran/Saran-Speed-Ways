@@ -24,6 +24,7 @@ import {
 import { Logo } from "./public-layout";
 import { Logout } from "./forms";
 import { can } from "@/lib/permissions";
+import { AdminShell } from "./admin-shell";
 const links = [
   ["dashboard", "Overview", LayoutDashboard],
   ["bookings", "Bookings", ClipboardList],
@@ -64,6 +65,31 @@ export async function PortalLayout({
   user: { name: string; role: string };
 }) {
   const native = await nativeAppRequest();
+  if (["SUPER_ADMIN", "ADMIN"].includes(user.role)) {
+    return (
+      <PortalProvider base={portalBase(user.role)}>
+        <AdminShell
+          user={user}
+          native={native}
+          navigation={links
+            .filter(
+              ([key]) =>
+                key === "dashboard" ||
+                ["notifications", "profile"].includes(key) ||
+                can(user.role, key),
+            )
+            .map(([key, title, Icon]) => (
+              <Link key={key} className="navitem" href={"/portal/" + key}>
+                <Icon size={20} />
+                {title}
+              </Link>
+            ))}
+        >
+          {children}
+        </AdminShell>
+      </PortalProvider>
+    );
+  }
   return (
     <PortalProvider base={portalBase(user.role)}>
       <aside className="sidebar">

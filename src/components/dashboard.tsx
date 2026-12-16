@@ -12,6 +12,7 @@ import {
 import { db } from "@/lib/db";
 import { can } from "@/lib/permissions";
 import { bookingScope, records, type Actor } from "@/lib/data";
+import { AdminDashboard } from "./admin-dashboard";
 export async function Dashboard({ user }: { user: Actor }) {
   if (
     !["CUSTOMER", "DRIVER"].includes(user.role) &&
@@ -72,7 +73,10 @@ export async function Dashboard({ user }: { user: Actor }) {
         where,
         take: 6,
         orderBy: { createdAt: "desc" },
-        include: { shipment: true },
+        include: {
+          shipment: true,
+          customer: { select: { name: true, company: true } },
+        },
       }),
       db.booking.groupBy({ by: ["status"], where, _count: true }),
       finance
@@ -87,6 +91,22 @@ export async function Dashboard({ user }: { user: Actor }) {
     ]);
   const outstanding =
     Number(financial?._sum.total ?? 0) - Number(financial?._sum.paid ?? 0);
+  if (["SUPER_ADMIN", "ADMIN"].includes(user.role)) {
+    return (
+      <AdminDashboard
+        name={user.name}
+        total={total}
+        active={active}
+        delivered={delivered}
+        outstanding={outstanding}
+        recent={recent}
+        statuses={statuses}
+        invoiced={Number(financial?._sum.total ?? 0)}
+        collected={Number(financial?._sum.paid ?? 0)}
+        expenses={Number(expenses?._sum.amount ?? 0)}
+      />
+    );
+  }
   return (
     <>
       <div className="page-intro flex">
