@@ -8,6 +8,7 @@ import Credentials from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { db } from "./db";
 import { limit } from "./security";
+import { cache } from "react";
 configureAuthOrigin();
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -123,7 +124,9 @@ export const authOptions: NextAuthOptions = {
     },
   },
 };
-export async function currentUser() {
+// Deduplicate authorization within this render; every request still checks
+// the current DB role, active status and session revocation.
+export const currentUser = cache(async () => {
   const s = await getServerSession(authOptions);
   const id = (s?.user as { id?: string } | undefined)?.id;
   if (!id) return null;
@@ -146,4 +149,4 @@ export async function currentUser() {
       (s?.user as unknown as { sessionVersion: number }).sessionVersion
     ? u
     : null;
-}
+});

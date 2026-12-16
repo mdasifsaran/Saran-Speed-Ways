@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -35,6 +35,7 @@ export function NativeShell({
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navigating, startNavigation] = useTransition();
   useEffect(() => {
     const back = () => setMenuOpen(false);
     window.addEventListener("popstate", back);
@@ -60,7 +61,7 @@ export function NativeShell({
     if (url.origin !== window.location.origin) return;
     event.preventDefault();
     setMenuOpen(false);
-    router.replace(url.pathname + url.search + url.hash);
+    startNavigation(() => router.replace(url.pathname + url.search + url.hash));
   };
   const customer = user.role === "CUSTOMER";
   const base = portalBase(user.role);
@@ -132,6 +133,13 @@ export function NativeShell({
       ];
   return (
     <div className={styles.app} data-native-app="true">
+      {navigating && (
+        <span
+          className="navigation-progress"
+          role="status"
+          aria-label="Opening page"
+        />
+      )}
       <header className={styles.header} inert={menuOpen}>
         {root ? (
           <button aria-label="Open menu" onClick={openMenu}>
@@ -159,6 +167,7 @@ export function NativeShell({
           <Link
             key={href}
             href={href}
+            prefetch={true}
             data-active={
               pathname === href ||
               pathname.startsWith(href + "/") ||

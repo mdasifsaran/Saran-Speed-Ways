@@ -1281,6 +1281,9 @@
 :global([data-native-app]) .heroImage {
   left: 25%;
   opacity: 0.25;
+  background-image:
+    linear-gradient(90deg, #eaf3ff, #eaf3ff00 35%, #edf4ff00 85%, #fdf8ef90),
+    url("/media/app/dashboard-v1.webp");
 }
 :global([data-native-app]) .newBooking {
   min-height: 42px;

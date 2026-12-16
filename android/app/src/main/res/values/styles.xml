@@ -4,7 +4,6 @@
         <item name="android:colorAccent">#FF7900</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">#FAFCFF</item>
-        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:navigationBarColor">#FAFCFF</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowBackground">#FAFCFF</item>

@@ -77,13 +77,13 @@ run(join(root, "android/gradlew"), [
     : ["testReleaseUnitTest", "lintRelease"]),
   "assembleRelease",
 ]);
-const apk = join(output, "Saran-Connect-1.1.0.apk");
+const apk = join(output, "Saran-Connect-1.1.1.apk");
 copyFileSync(
   join(root, "android/app/build/outputs/apk/release/app-release.apk"),
   apk,
 );
 const digest = createHash("sha256").update(readFileSync(apk)).digest("hex");
-writeFileSync(apk + ".sha256", digest + "  Saran-Connect-1.1.0.apk\n");
+writeFileSync(apk + ".sha256", digest + "  Saran-Connect-1.1.1.apk\n");
 // Also expose the current APK directly in the project's file explorer.
 const projectApk = join(root, "Saran-Speed-Ways.apk");
 copyFileSync(apk, projectApk + ".tmp");

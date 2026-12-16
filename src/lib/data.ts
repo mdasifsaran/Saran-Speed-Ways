@@ -72,8 +72,8 @@ export async function records(
         : {}),
     };
     if (u.role === "DRIVER") Object.assign(where, bookingScope(u));
-    return {
-      items: await db.booking.findMany({
+    const [items, total] = await Promise.all([
+      db.booking.findMany({
         where,
         include: {
           shipment: {
@@ -92,44 +92,49 @@ export async function records(
         take,
         skip,
       }),
-      total: await db.booking.count({ where }),
-    };
+      db.booking.count({ where }),
+    ]);
+    return { items, total };
   }
   if (resource === "invoices") {
     const where = u.role === "CUSTOMER" ? { customerId: u.id } : {};
-    return {
-      items: await db.invoice.findMany({
+    const [items, total] = await Promise.all([
+      db.invoice.findMany({
         where,
         orderBy: { createdAt: "desc" },
         take,
         skip,
       }),
-      total: await db.invoice.count({ where }),
-    };
+      db.invoice.count({ where }),
+    ]);
+    return { items, total };
   }
   if (resource === "payments") {
     const where =
       u.role === "CUSTOMER" ? { invoice: { customerId: u.id } } : {};
-    return {
-      items: await db.payment.findMany({
+    const [items, total] = await Promise.all([
+      db.payment.findMany({
         where,
         take,
         skip,
         orderBy: { createdAt: "desc" },
       }),
-      total: await db.payment.count({ where }),
-    };
+      db.payment.count({ where }),
+    ]);
+    return { items, total };
   }
-  if (resource === "notifications")
-    return {
-      items: await db.notification.findMany({
+  if (resource === "notifications") {
+    const [items, total] = await Promise.all([
+      db.notification.findMany({
         where: { userId: u.id },
         take,
         skip,
         orderBy: { createdAt: "desc" },
       }),
-      total: await db.notification.count({ where: { userId: u.id } }),
-    };
+      db.notification.count({ where: { userId: u.id } }),
+    ]);
+    return { items, total };
+  }
   if (resource === "customers" || resource === "employees") {
     const where = {
       role:
@@ -140,8 +145,8 @@ export async function records(
         ? { bookings: { some: { branchId: u.branchId ?? "__none__" } } }
         : {}),
     };
-    return {
-      items: await db.user.findMany({
+    const [items, total] = await Promise.all([
+      db.user.findMany({
         where,
         select: {
           id: true,
@@ -154,31 +159,35 @@ export async function records(
         take,
         skip,
       }),
-      total: await db.user.count({ where }),
-    };
+      db.user.count({ where }),
+    ]);
+    return { items, total };
   }
-  if (resource === "audit-logs")
-    return {
-      items: await db.auditLog.findMany({
+  if (resource === "audit-logs") {
+    const [items, total] = await Promise.all([
+      db.auditLog.findMany({
         take,
         skip,
         orderBy: { createdAt: "desc" },
       }),
-      total: await db.auditLog.count(),
-    };
+      db.auditLog.count(),
+    ]);
+    return { items, total };
+  }
   if (!(resource in resources)) throw new HttpError(404, "Module not found");
   const where: Record<string, unknown> = {};
   if (resource === "addresses") where.userId = u.id;
   if (["support", "quotations"].includes(resource) && u.role === "CUSTOMER")
     where.customerId = u.id;
   const d = delegate(resource as ResourceName);
-  return {
-    items: await d.findMany({
+  const [items, total] = await Promise.all([
+    d.findMany({
       where,
       take,
       skip,
       orderBy: { createdAt: "desc" },
     }),
-    total: await d.count({ where }),
-  };
+    d.count({ where }),
+  ]);
+  return { items, total };
 }

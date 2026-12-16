@@ -6964,3 +6964,17 @@ body:has(.marketing-page[data-page="services"])
   body .header.header-authenticated .mobile-menu a { display: block; padding: 12px; border-radius: 8px; }
   body .header.header-authenticated .mobile-menu a:hover { background: #edf5ff; }
 }
+
+/* Immediate feedback for slow route transitions, without blocking another tap. */
+.navigation-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ff790000, #ff7900, #ff790000);
+  background-size: 200% 100%;
+  animation: navigation-progress 900ms linear infinite;
+}
+@keyframes navigation-progress { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .navigation-progress { animation: none; background: #ff7900; } }

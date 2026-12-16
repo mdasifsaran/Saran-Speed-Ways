@@ -90,13 +90,14 @@ public class MainActivity extends Activity {
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        // Reuse static assets while respecting no-store on account data.
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setSafeBrowsingEnabled(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
-        settings.setUserAgentString(settings.getUserAgentString()+" SaranAndroid/1.1");
+        settings.setUserAgentString(settings.getUserAgentString()+" SaranAndroid/1.1.1");
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
@@ -173,7 +174,12 @@ public class MainActivity extends Activity {
         loadFailed=true; swipe.setRefreshing(false); progress.setVisibility(View.GONE);
         errorMessage.setText(message); errorPanel.setVisibility(View.VISIBLE);
     }
-    private void reload() { errorPanel.setVisibility(View.GONE); web.loadUrl(retryUrl); }
+    private void reload() {
+        errorPanel.setVisibility(View.GONE);
+        String current = web.getUrl();
+        if (!loadFailed && current != null && NavigationPolicy.internal(current, BuildConfig.SITE_URL)) web.reload();
+        else web.loadUrl(retryUrl);
+    }
     private void goBack() {
         if (web.canGoBack()) web.goBack();
         else new AlertDialog.Builder(this).setTitle("Close Saran Connect?").setMessage("Your session will be available when you return.").setPositiveButton("Close",(d,w)->finish()).setNegativeButton("Stay",null).show();

@@ -1,9 +1,1 @@
-export default function Loading() {
-  return (
-    <div aria-label="Loading workspace" className="grid two">
-      {[1, 2, 3, 4].map((i) => (
-        <div className="skeleton" key={i} />
-      ))}
-    </div>
-  );
-}
+export { WorkspaceLoading as default } from "@/components/workspace-loading";
