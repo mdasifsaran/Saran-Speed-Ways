@@ -1,3 +1,5 @@
+import { nativeAppRequest } from "@/lib/mobile";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -22,7 +24,7 @@ const portals = [
   { id: "admin", label: "Admin", icon: ShieldCheck },
 ] as const;
 
-export function LoginPage({
+export async function LoginPage({
   portal = "customer",
   error,
   callbackUrl,
@@ -31,6 +33,7 @@ export function LoginPage({
   error?: string;
   callbackUrl?: string;
 }) {
+  if (await nativeAppRequest()) redirect("/app");
   const customer = portal === "customer";
   const trackingReturn = trackingReturnPath(callbackUrl);
   const title = customer

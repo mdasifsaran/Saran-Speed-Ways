@@ -1,0 +1,374 @@
+/* Shared styling for the mobile entry routes prepared before the Android work paused. */
+.connect-app {
+  min-height: 100dvh;
+  background: #f1f5f8;
+  color: #19344e;
+}
+.connect-login,
+.connect-home {
+  max-width: 480px;
+  margin: auto;
+  padding: 26px 22px;
+}
+.connect-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.connect-brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2.2px;
+  margin-top: 3px;
+}
+.connect-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #173b59;
+  border-radius: 13px;
+  color: white;
+}
+.connect-edition {
+  font-size: 9px;
+  margin-left: auto;
+  color: #7b8d9e;
+  letter-spacing: 1.6px;
+}
+.connect-hero {
+  margin: 30px 0 24px;
+}
+.connect-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #b15343;
+}
+.connect-hero h1 {
+  font-size: 34px;
+  line-height: 1.18;
+  letter-spacing: -1.6px;
+  margin: 14px 0;
+  font-weight: 800;
+}
+.connect-hero p,
+.connect-greeting p {
+  color: #718292;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.connect-route-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 18px 36px;
+  background: #e4edf3;
+  margin-top: 20px;
+  border-radius: 15px;
+}
+.route-point,
+.route-truck {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: white;
+  border-radius: 12px;
+}
+.route-truck {
+  width: 54px;
+  height: 48px;
+  background: #173b59;
+  color: white;
+}
+.route-dashes {
+  width: 42px;
+  border-top: 2px dashed #8fa9bb;
+}
+.route-caption {
+  position: absolute;
+  bottom: 12px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #6f8797;
+}
+.connect-login-card,
+.connect-tracking-card {
+  background: white;
+  border: 1px solid #e0e7ee;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px -25px #173b5966;
+}
+.connect-card-heading,
+.connect-home-header,
+.connect-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.connect-card-heading h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 7px 0 0;
+  letter-spacing: -0.7px;
+}
+.connect-lock {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f0f5f8;
+  color: #71889b;
+  flex-shrink: 0;
+}
+.connect-roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  margin: 22px 0 15px;
+  border-radius: 12px;
+  background: #f0f4f7;
+}
+.connect-roles button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 4px;
+  font-size: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #718292;
+}
+.connect-roles button[aria-pressed="true"] {
+  background: white;
+  color: #173b59;
+  box-shadow: 0 2px 6px #173b5910;
+}
+.connect-form-caption {
+  font-size: 11px;
+  color: #718292;
+  margin: 18px 0;
+}
+.connect-login-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 10px;
+  color: #ad4f41;
+}
+.connect-login-links a {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.connect-access-note,
+.connect-private {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 9px;
+  color: #7b8d9e;
+  line-height: 1.8;
+}
+.connect-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 9px;
+  color: #7b8d9e;
+}
+.connect-footer span {
+  margin: 0 6px;
+  color: #ad4f41;
+}
+.connect-home {
+  padding-bottom: 110px;
+}
+.connect-greeting {
+  margin: 30px 0 24px;
+}
+.connect-greeting h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+.connect-greeting h1 > span {
+  color: #d66b56;
+}
+.connect-tracking-card .flex {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.connect-tracking-card form {
+  margin-top: 24px;
+}
+.connect-tracking-card form input,
+.connect-tracking-card form button {
+  width: 100%;
+  min-height: 48px;
+}
+.connect-tracking-card .empty {
+  padding: 28px 0 8px;
+}
+.connect-tracking-card .empty p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.connect-section-heading {
+  margin: 28px 0 15px;
+}
+.connect-section-heading h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.connect-section-heading > span {
+  font-size: 10px;
+  color: #7b8d9e;
+}
+.connect-shipment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  margin-bottom: 10px;
+  border: 1px solid #e0e7ee;
+  border-radius: 14px;
+  background: white;
+}
+.connect-shipment > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.connect-shipment strong {
+  font-size: 12px;
+}
+.connect-shipment p {
+  font-size: 11px;
+  color: #718292;
+  line-height: 1.8;
+}
+.connect-package {
+  color: #457b92;
+}
+.connect-empty {
+  text-align: center;
+  padding: 30px 18px;
+  background: #e8eff4;
+  border-radius: 15px;
+}
+.connect-empty > svg {
+  margin: auto;
+  color: #718da0;
+}
+.connect-empty h3 {
+  font-weight: 700;
+  font-size: 14px;
+  margin: 14px 0 8px;
+}
+.connect-empty p,
+.connect-no-updates {
+  color: #718292;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.connect-update {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #dfe6ec;
+}
+.update-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d66b56;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.update-dot.read {
+  background: #bac7d1;
+}
+.connect-update h3 {
+  font-size: 12px;
+  font-weight: 700;
+}
+.connect-update p {
+  font-size: 11px;
+  color: #718292;
+  line-height: 1.8;
+}
+.connect-update time {
+  font-size: 9px;
+  color: #7b8d9e;
+}
+.connect-push {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: #e4edf3;
+  padding: 14px;
+}
+.connect-push strong {
+  font-size: 11px;
+}
+.connect-push p {
+  font-size: 10px;
+  line-height: 1.7;
+}
+.connect-push button {
+  margin-left: auto;
+  background: #173b59;
+  color: white;
+  padding: 9px;
+  font-size: 10px;
+  border: 0;
+  border-radius: 8px;
+}
+.connect-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 480px);
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 20px max(16px, env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid #dfe6ec;
+}
+.connect-bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #4f718a;
+}
+@media (max-width: 360px) {
+  .connect-login,
+  .connect-home {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .connect-login-card,
+  .connect-tracking-card {
+    padding: 20px;
+  }
+}

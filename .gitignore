@@ -14,3 +14,10 @@ artifacts/
 .DS_Store
 *.log
 .vercel/
+
+# Android local tools, signing material and build outputs
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore

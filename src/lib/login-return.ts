@@ -17,6 +17,16 @@ export function trackingReturnPath(value?: string): string | undefined {
     return undefined;
   const url = new URL(value, "https://local.invalid");
   if (url.origin !== "https://local.invalid") return undefined;
+  if (
+    url.pathname === "/app/tracking" &&
+    /^\/app\/tracking(?:\?|#|$)/.test(value)
+  ) {
+    const number = url.searchParams.get("tracking")?.trim().slice(0, 60);
+    return (
+      "/app/tracking" +
+      (number ? "?" + new URLSearchParams({ tracking: number }) : "")
+    );
+  }
   if (url.pathname === "/tracking" && /^\/tracking(?:\?|#|$)/.test(value))
     return homeTrackingPath(url.searchParams.get("number") ?? undefined);
   if (

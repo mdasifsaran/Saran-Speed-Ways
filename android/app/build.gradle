@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.saranspeedways.connect'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.saranspeedways.connect'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'SITE_URL', '"https://saran-speed-ways.vercel.app"'
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            if (System.getenv('SSW_KEYSTORE')) {
+                storeFile file(System.getenv('SSW_KEYSTORE'))
+                storePassword System.getenv('SSW_SIGNING_PASSWORD')
+                keyAlias 'saran-connect'
+                keyPassword System.getenv('SSW_SIGNING_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -17,7 +17,19 @@ function CredentialCard({ value }: { value: Credentials }) {
     `SARAN SPEED WAYS — Your account\nLogin: ${window.location.origin}${value.loginPath}\nEmail: ${value.email}\nPassword: ${value.password}\nSign in and change your password in My profile. Please keep these details private.`;
   async function copyInvitation() {
     try {
-      await navigator.clipboard.writeText(invitation());
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(invitation());
+      } else {
+        const field = document.createElement("textarea");
+        field.value = invitation();
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const success = document.execCommand("copy");
+        field.remove();
+        if (!success) throw new Error("Clipboard unavailable");
+      }
       setCopied(true);
       setFeedback(
         "Invitation copied. Paste it into a private message to the account holder.",

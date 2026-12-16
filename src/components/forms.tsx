@@ -263,11 +263,18 @@ export function AuthForm({
     </form>
   );
 }
-export function Logout() {
+export function Logout({ mobile = false }: { mobile?: boolean }) {
   return (
     <button
       className="btn secondary small"
-      onClick={() => signOut({ callbackUrl: "/" })}
+      onClick={async () => {
+        await signOut({
+          callbackUrl:
+            mobile || navigator.userAgent.includes("SaranAndroid/")
+              ? "/app"
+              : "/",
+        });
+      }}
     >
       Sign out
     </button>

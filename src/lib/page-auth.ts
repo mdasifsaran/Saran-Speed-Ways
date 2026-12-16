@@ -6,10 +6,13 @@ import { portalAllowed, portalBase } from "./portal";
 import { HttpError } from "./security";
 export async function requirePortalUser() {
   const user = await currentUser();
-  if (user?.role === "CUSTOMER") redirect("/#shipment-tracking");
   const h = await headers();
+  const native = h.get("user-agent")?.includes("SaranAndroid/");
+  if (user?.role === "CUSTOMER")
+    redirect(native ? "/app/tracking" : "/#shipment-tracking");
   const portal = h.get("x-portal");
-  if (!user) redirect(portal ? `/${portal}/login` : "/customer/login");
+  if (!user)
+    redirect(native ? "/app" : portal ? `/${portal}/login` : "/customer/login");
   if (portal && !portalAllowed(user.role, portal))
     redirect(portalBase(user.role));
   return user;

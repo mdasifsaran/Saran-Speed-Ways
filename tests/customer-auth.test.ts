@@ -22,6 +22,21 @@ describe("tracking login return", () => {
     expect(loginDestination("ACCOUNTANT")).toBe("/employee/dashboard");
     expect(portalAllowed("CUSTOMER", "customer")).toBe(false);
   });
+  it("keeps native customers in the app without changing staff permissions", () => {
+    expect(loginDestination("CUSTOMER", "/app/tracking?tracking=LR-42")).toBe(
+      "/app/tracking?tracking=LR-42",
+    );
+    expect(loginDestination("ADMIN", "/app/tracking")).toBe("/admin/dashboard");
+    expect(loginDestination("DRIVER", "/app/tracking")).toBe(
+      "/employee/dashboard",
+    );
+    expect(trackingReturnPath("/app/tracking/../admin")).toBeUndefined();
+    expect(
+      trackingReturnPath(
+        "/app/tracking?tracking=LR-42&next=https://evil.example",
+      ),
+    ).toBe("/app/tracking?tracking=LR-42");
+  });
   it("rejects external or unrelated return destinations", () => {
     for (const path of [
       "https://untrusted.example",

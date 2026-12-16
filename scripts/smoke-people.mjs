@@ -3,14 +3,25 @@ import { randomUUID } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 
 // API-only smoke test. Never prints credentials and only removes its own fixture.
-const origin = process.env.NEXTAUTH_URL;
-if (!origin || new URL(origin).hostname !== "localhost")
-  throw new Error("Run against localhost with the private .env loaded.");
+const origin = process.env.SMOKE_ORIGIN || process.env.NEXTAUTH_URL;
+const native = process.argv.includes("--native");
+if (
+  !origin ||
+  !(
+    new URL(origin).hostname === "localhost" ||
+    (origin === "https://saran-speed-ways.vercel.app" &&
+      process.argv.includes("--live"))
+  )
+)
+  throw new Error(
+    "Use localhost, or explicitly select the project's live origin with --live.",
+  );
 if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD)
   throw new Error("Administrator configuration is missing.");
 const db = new PrismaClient();
 const email = `people-smoke-${randomUUID()}@example.test`;
 let employeeId;
+const customerEmail = `customer-${email}`;
 function client() {
   const cookies = new Map();
   return async (path, init = {}) => {
@@ -19,6 +30,7 @@ function client() {
       redirect: "manual",
       headers: {
         Origin: origin,
+        ...(native ? { "User-Agent": "SaranAndroid/1.0 SmokeTest" } : {}),
         Cookie: [...cookies].map(([k, v]) => `${k}=${v}`).join("; "),
         ...init.headers,
       },
@@ -47,6 +59,11 @@ const json = (body, method = "POST") => ({
   body: JSON.stringify(body),
 });
 try {
+  if (native) {
+    const entry = await client()("/app");
+    assert.equal(entry.status, 200, "App login is unavailable");
+    assert.ok((await entry.text()).includes("connect-login"));
+  }
   const admin = await login(
     process.env.ADMIN_EMAIL,
     process.env.ADMIN_PASSWORD,
@@ -56,6 +73,37 @@ try {
     200,
     "Admin login failed",
   );
+  if (native) {
+    const gateway = await admin("/app");
+    assert.equal(
+      new URL(gateway.headers.get("location"), origin).pathname,
+      "/admin/dashboard",
+    );
+    const createdCustomer = await admin(
+      "/api/customers",
+      json({ name: "App customer smoke fixture", email: customerEmail }),
+    );
+    assert.equal(createdCustomer.status, 201);
+    const customerCredentials = await createdCustomer.json();
+    const customer = await login(customerEmail, customerCredentials.password);
+    const customerGateway = await customer("/app");
+    assert.equal(
+      new URL(customerGateway.headers.get("location"), origin).pathname,
+      "/app/tracking",
+    );
+    const customerSpace = await customer("/app/tracking");
+    assert.equal(customerSpace.status, 200);
+    assert.ok((await customerSpace.text()).includes("Your shipments"));
+    assert.equal((await customer("/api/employees")).status, 403);
+    const continued = await customer("/auth/continue");
+    assert.equal(
+      new URL(continued.headers.get("location"), origin).pathname,
+      "/app/tracking",
+    );
+    console.log(
+      "PASS: native login entry, customer tracking workspace and admin routing.",
+    );
+  }
   const page = await admin("/admin/employees");
   assert.equal(page.status, 200);
   assert.ok((await page.text()).includes("People and Sharing"));
@@ -136,16 +184,18 @@ try {
     "PASS: admin login, People and Sharing, create, duplicate rejection, employee restrictions, reset, session revocation and deactivation.",
   );
 } finally {
-  const fixture = await db.user.findUnique({
-    where: { email },
-    select: { id: true },
-  });
-  if (fixture) {
-    await db.auditLog.deleteMany({
-      where: { entityId: fixture.id, entity: "users" },
+  for (const fixtureEmail of [email, customerEmail]) {
+    const fixture = await db.user.findUnique({
+      where: { email: fixtureEmail },
+      select: { id: true },
     });
-    await db.user.delete({ where: { id: fixture.id } });
+    if (fixture) {
+      await db.auditLog.deleteMany({
+        where: { entityId: fixture.id, entity: "users" },
+      });
+      await db.user.delete({ where: { id: fixture.id } });
+    }
+    await db.rateLimit.deleteMany({ where: { key: `login:${fixtureEmail}` } });
   }
-  await db.rateLimit.deleteMany({ where: { key: `login:${email}` } });
   await db.$disconnect();
 }

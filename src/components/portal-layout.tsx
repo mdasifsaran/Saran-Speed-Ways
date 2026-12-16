@@ -1,3 +1,4 @@
+import { nativeAppRequest } from "@/lib/mobile";
 import { PortalLink as Link, PortalProvider } from "./portal-link";
 import { portalBase } from "@/lib/portal";
 import {
@@ -55,13 +56,14 @@ const links = [
   ["settings", "System settings", Settings],
   ["profile", "My profile", Users],
 ] as const;
-export function PortalLayout({
+export async function PortalLayout({
   children,
   user,
 }: {
   children: React.ReactNode;
   user: { name: string; role: string };
 }) {
+  const native = await nativeAppRequest();
   return (
     <PortalProvider base={portalBase(user.role)}>
       <aside className="sidebar">
@@ -100,11 +102,13 @@ export function PortalLayout({
             </span>
           </span>
           <div className="flex">
-            <Link href="/" className="muted">
-              Visit website ↗
-            </Link>
+            {!native && (
+              <Link href="/" className="muted">
+                Visit website ↗
+              </Link>
+            )}
             <span style={{ fontWeight: 650, fontSize: 13 }}>{user.name}</span>
-            <Logout />
+            <Logout mobile={native} />
           </div>
         </header>
         <main className="workspace-main">{children}</main>

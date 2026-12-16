@@ -1,3 +1,5 @@
+import { nativeAppRequest } from "@/lib/mobile";
+import { redirect } from "next/navigation";
 import { publicRead } from "@/lib/public-content";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
@@ -26,6 +28,13 @@ export default async function Home({
   searchParams: Promise<{ tracking?: string }>;
 }) {
   const query = await searchParams;
+  if (await nativeAppRequest())
+    redirect(
+      "/app/tracking" +
+        (query.tracking
+          ? "?" + new URLSearchParams({ tracking: query.tracking.slice(0, 60) })
+          : ""),
+    );
   const initial =
     typeof query.tracking === "string"
       ? query.tracking.trim().slice(0, 60)
