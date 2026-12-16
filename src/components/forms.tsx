@@ -1,10 +1,19 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { signIn, signOut } from "next-auth/react";
 import { loginContinuation } from "@/lib/login-return";
-import { ArrowRight, Loader2 } from "lucide-react";
+import {
+  ArrowRight,
+  Loader2,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+} from "lucide-react";
+import authStyles from "./auth-form.module.css";
 export const label = (s: string) =>
   s.replace(/([A-Z])/g, " $1").replace(/^./, (x) => x.toUpperCase());
 export function SimpleForm({
@@ -161,6 +170,8 @@ export function AuthForm({
   mode: "login" | "register";
   callbackUrl?: string;
 }) {
+  const inputId = useId();
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(""),
     [pending, setPending] = useState(false);
   if (mode === "register")
@@ -173,6 +184,7 @@ export function AuthForm({
     );
   return (
     <form
+      className={authStyles.form}
       onSubmit={async (e) => {
         e.preventDefault();
         setPending(true);
@@ -197,25 +209,54 @@ export function AuthForm({
         setPending(false);
       }}
     >
-      <label className="field">
-        Email address
-        <input name="email" type="email" required autoComplete="email" />
-      </label>
-      <label className="field">
-        Password
-        <input
-          name="password"
-          type="password"
-          required
-          autoComplete="current-password"
-        />
-      </label>
+      <div className={authStyles.field}>
+        <label htmlFor={`${inputId}-email`}>Email address</label>
+        <div className={authStyles.inputShell}>
+          <Mail size={17} aria-hidden="true" />
+          <input
+            id={`${inputId}-email`}
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@example.com"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+        </div>
+      </div>
+      <div className={authStyles.field}>
+        <div className={authStyles.labelRow}>
+          <label htmlFor={`${inputId}-password`}>Password</label>
+          <Link href="/forgot-password">Forgot password?</Link>
+        </div>
+        <div className={authStyles.inputShell}>
+          <LockKeyhole size={17} aria-hidden="true" />
+          <input
+            id={`${inputId}-password`}
+            name="password"
+            type={showPassword ? "text" : "password"}
+            required
+            autoComplete="current-password"
+            placeholder="Enter your password"
+          />
+          <button
+            className={authStyles.toggle}
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+          >
+            {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+          </button>
+        </div>
+      </div>
       {error && (
-        <div className="error" role="alert">
+        <div className={authStyles.error} role="alert">
           {error}
         </div>
       )}
-      <button className="btn navy" style={{ width: "100%" }} disabled={pending}>
+      <button className={authStyles.submit} disabled={pending}>
         {pending ? "Signing in…" : "Sign in securely"}
         <ArrowRight size={16} />
       </button>

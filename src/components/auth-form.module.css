@@ -1,0 +1,131 @@
+.form {
+  display: grid;
+  gap: 18px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #354b61;
+}
+.labelRow a {
+  color: #b24d40;
+  font-size: 10px;
+  font-weight: 600;
+}
+.labelRow a:hover {
+  text-decoration: underline;
+}
+.inputShell {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.inputShell > svg {
+  position: absolute;
+  left: 15px;
+  pointer-events: none;
+  color: #8a9aa8;
+}
+.inputShell input {
+  width: 100%;
+  height: 51px;
+  padding: 12px 44px;
+  font-size: 13px;
+  font-weight: 400;
+  border: 1px solid #dce4eb;
+  border-radius: 10px;
+  color: #1b344e;
+  background: #fbfcfd;
+  outline: none;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.inputShell input::placeholder {
+  color: #96a2ae;
+}
+.inputShell input:focus {
+  border-color: #537996;
+  box-shadow: 0 0 0 3px #366e9612;
+  background: white;
+}
+.toggle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 4px;
+  width: 40px;
+  height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8292a1;
+}
+.toggle:hover {
+  color: #183b5a;
+  background: #ecf1f5;
+}
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 51px;
+  padding: 13px 20px;
+  border: 1px solid #173b59;
+  border-radius: 10px;
+  background: #173b59;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 5px 12px #173b5914;
+  transition: background 150ms;
+}
+.submit:hover {
+  background: #234e70;
+}
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.error {
+  margin: 0;
+  color: #a33e33;
+  background: #fff2ee;
+  border: 1px solid #f2d9d1;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 700px) {
+  .inputShell input {
+    font-size: 16px;
+  }
+  .field label {
+    font-size: 12px;
+  }
+  .submit {
+    font-size: 13px;
+  }
+  .labelRow a {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inputShell input,
+  .submit {
+    transition: none;
+  }
+}

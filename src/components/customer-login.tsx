@@ -32,53 +32,69 @@ export function CustomerLogin({
   }
   return (
     <>
-      <button
-        className="provider-button"
-        onClick={() => social("google", google)}
-      >
-        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            fill="#4285F4"
-            d="M22 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.6a4.8 4.8 0 0 1-2.1 3.2v2.6h3.4c2-1.9 3.1-4.5 3.1-7.7Z"
-          />
-          <path
-            fill="#34A853"
-            d="M12 22c2.7 0 5-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.9-5.8-4.4H2.7v2.7A10 10 0 0 0 12 22Z"
-          />
-          <path
-            fill="#FBBC05"
-            d="M6.2 13.5a6 6 0 0 1 0-3V7.8H2.7a10 10 0 0 0 0 8.4Z"
-          />
-          <path
-            fill="#EA4335"
-            d="M12 6.1c1.6 0 3 .5 4.1 1.6l3.1-3A10 10 0 0 0 2.7 7.8l3.5 2.7A6.1 6.1 0 0 1 12 6.1Z"
-          />
-        </svg>
-        Continue with Google{!google && <small>Setup pending</small>}
-      </button>
-      <button
-        className="provider-button"
-        onClick={() => social("apple", apple)}
-      >
-        <Apple size={20} />
-        Continue with Apple{!apple && <small>Setup pending</small>}
-      </button>
-      <button
-        className="provider-button"
-        onClick={() => {
-          setMobile(!mobile);
-          setError(
-            phone
-              ? ""
-              : "Mobile OTP is awaiting SMS service setup. Email sign-in is available below.",
-          );
-        }}
-      >
-        <Smartphone size={19} />
-        Continue with mobile{!phone && <small>Setup pending</small>}
-      </button>
+      <AuthForm mode="login" callbackUrl={callbackUrl} />
+      {(google || apple || phone) && (
+        <div className="auth-divider">Or continue with</div>
+      )}
+      {google && (
+        <button
+          type="button"
+          className="provider-button"
+          onClick={() => social("google", google)}
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#4285F4"
+              d="M22 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.6a4.8 4.8 0 0 1-2.1 3.2v2.6h3.4c2-1.9 3.1-4.5 3.1-7.7Z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 22c2.7 0 5-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.9-5.8-4.4H2.7v2.7A10 10 0 0 0 12 22Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M6.2 13.5a6 6 0 0 1 0-3V7.8H2.7a10 10 0 0 0 0 8.4Z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 6.1c1.6 0 3 .5 4.1 1.6l3.1-3A10 10 0 0 0 2.7 7.8l3.5 2.7A6.1 6.1 0 0 1 12 6.1Z"
+            />
+          </svg>
+          Continue with Google
+        </button>
+      )}
+      {apple && (
+        <button
+          type="button"
+          className="provider-button"
+          onClick={() => social("apple", apple)}
+        >
+          <Apple size={20} />
+          Continue with Apple
+        </button>
+      )}
+      {phone && (
+        <button
+          type="button"
+          aria-expanded={mobile}
+          aria-controls="phone-signin-form"
+          className="provider-button"
+          onClick={() => {
+            setMobile(!mobile);
+            setError(
+              phone
+                ? ""
+                : "Mobile OTP is awaiting SMS service setup. Email sign-in is available below.",
+            );
+          }}
+        >
+          <Smartphone size={19} />
+          Continue with mobile
+        </button>
+      )}
       {mobile && phone && (
         <form
+          id="phone-signin-form"
           onSubmit={async (e) => {
             e.preventDefault();
             setPending(true);
@@ -161,8 +177,6 @@ export function CustomerLogin({
           {error}
         </div>
       )}
-      <div className="auth-divider">OR SIGN IN WITH EMAIL</div>
-      <AuthForm mode="login" callbackUrl={callbackUrl} />
     </>
   );
 }
