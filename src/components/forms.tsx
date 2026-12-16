@@ -166,9 +166,11 @@ export function SimpleForm({
 export function AuthForm({
   mode,
   callbackUrl,
+  compact = false,
 }: {
   mode: "login" | "register";
   callbackUrl?: string;
+  compact?: boolean;
 }) {
   const inputId = useId();
   const [showPassword, setShowPassword] = useState(false);
@@ -257,7 +259,7 @@ export function AuthForm({
         </div>
       )}
       <button className={authStyles.submit} disabled={pending}>
-        {pending ? "Signing in…" : "Sign in securely"}
+        {pending ? "Signing in…" : compact ? "Sign in" : "Sign in securely"}
         <ArrowRight size={16} />
       </button>
     </form>

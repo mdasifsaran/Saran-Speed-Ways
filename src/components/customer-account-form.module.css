@@ -439,3 +439,77 @@
     animation: none;
   }
 }
+
+:global([data-native-app]) .layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+:global([data-native-app]) .summary {
+  width: 100%;
+  position: static;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 7px 5px 16px;
+  text-align: center;
+  background: transparent;
+}
+:global([data-native-app]) .summary::before,
+:global([data-native-app]) .summaryDivider,
+:global([data-native-app]) .summaryItem {
+  display: none;
+}
+:global([data-native-app]) .summaryTop {
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+:global([data-native-app]) .avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+:global([data-native-app]) .summary h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+:global([data-native-app]) .email {
+  font-size: 11px;
+}
+:global([data-native-app]) .help {
+  display: none;
+}
+:global([data-native-app]) .form {
+  width: 100%;
+  gap: 15px;
+}
+:global([data-native-app]) .card {
+  border-radius: 14px;
+  padding: 18px 15px;
+}
+:global([data-native-app]) .card h2 {
+  font-size: 16px;
+}
+:global([data-native-app]) .sectionIcon {
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+}
+:global([data-native-app]) .fields {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+:global([data-native-app]) .field input {
+  font-size: 16px;
+  min-height: 46px;
+  border-radius: 10px;
+}
+:global([data-native-app]) .saveBar {
+  border-radius: 13px;
+  padding: 16px;
+}
+:global([data-native-app]) .saveBar button {
+  min-height: 46px;
+}

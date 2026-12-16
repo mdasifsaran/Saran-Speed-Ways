@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Package, MapPin } from "lucide-react";
+import styles from "./native-tracking.module.css";
 type Result = {
   lrNumber: string;
   booking: {
@@ -18,7 +19,13 @@ type Result = {
   }[];
   gps: { message: string };
 };
-export function Tracking({ initial = "" }: { initial?: string }) {
+export function Tracking({
+  initial = "",
+  compact = false,
+}: {
+  initial?: string;
+  compact?: boolean;
+}) {
   const [number, setNumber] = useState(initial),
     [data, setData] = useState<Result | null>(null),
     [error, setError] = useState(""),
@@ -41,6 +48,21 @@ export function Tracking({ initial = "" }: { initial?: string }) {
   }, [initial]);
   return (
     <>
+      {compact && !data && (
+        <div className={styles.intro}>
+          <div className={styles.parcel}>
+            <Package size={70} strokeWidth={1.3} />
+            <span>
+              <MapPin size={27} fill="currentColor" />
+            </span>
+          </div>
+          <p>
+            Enter your tracking number
+            <br />
+            to see the latest shipment updates.
+          </p>
+        </div>
+      )}
       <form
         className="flex"
         onSubmit={async (e) => {
@@ -69,7 +91,11 @@ export function Tracking({ initial = "" }: { initial?: string }) {
           required
         />
         <button className="btn navy" disabled={loading}>
-          {loading ? "Searching…" : "Track shipment →"}
+          {loading
+            ? "Searching…"
+            : compact
+              ? "Track Now →"
+              : "Track shipment →"}
         </button>
       </form>
       {error && (
@@ -78,7 +104,7 @@ export function Tracking({ initial = "" }: { initial?: string }) {
         </div>
       )}
       {data ? (
-        <div className="spacer">
+        <div className={compact ? styles.result : "spacer"}>
           {data.booking.demo && (
             <div className="notice">
               Demonstration shipment — not a live customer consignment.
@@ -94,6 +120,18 @@ export function Tracking({ initial = "" }: { initial?: string }) {
             <MapPin size={15} style={{ display: "inline" }} />{" "}
             {data.booking.pickupCity} → {data.booking.deliveryCity}
           </p>
+          {compact && (
+            <div className={styles.journey}>
+              <div>
+                <span>From</span>
+                <strong>{data.booking.pickupCity}</strong>
+              </div>
+              <div>
+                <span>To</span>
+                <strong>{data.booking.deliveryCity}</strong>
+              </div>
+            </div>
+          )}
           <p className="muted">
             Expected delivery:{" "}
             {data.booking.expectedDelivery
@@ -114,7 +152,8 @@ export function Tracking({ initial = "" }: { initial?: string }) {
           <div className="notice">{data.gps.message}</div>
         </div>
       ) : (
-        !error && (
+        !error &&
+        !compact && (
           <div className="empty">
             <Package size={42} />
             <p>Enter the LR number from your booking confirmation.</p>

@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { PortalLink as Link } from "@/components/portal-link";
 import { resources, type ResourceName } from "@/lib/resources";
 import { SimpleForm, BookingForm } from "@/components/forms";
+import { MobileBookingForm } from "@/components/mobile-booking-form";
+import { nativeAppRequest } from "@/lib/mobile";
 export default async function Page({
   params,
 }: {
@@ -32,7 +34,14 @@ export default async function Page({
       </>
     );
   }
-  if (module === "bookings")
+  if (module === "bookings") {
+    const options = await formOptions(["customerId"], u);
+    if (await nativeAppRequest())
+      return (
+        <div className="card">
+          <MobileBookingForm customers={options.customerId ?? []} />
+        </div>
+      );
     return (
       <>
         <Link href="/portal/bookings" className="muted">
@@ -51,6 +60,7 @@ export default async function Page({
         </div>
       </>
     );
+  }
   let fields: string[] = [];
   if (module === "invoices")
     fields = ["bookingId", "subtotal", "discount", "taxRate", "dueDate"];

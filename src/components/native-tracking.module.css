@@ -1,0 +1,72 @@
+.intro {
+  padding: 8px 0 24px;
+  text-align: center;
+}
+.parcel {
+  width: 155px;
+  height: 128px;
+  border-radius: 80px 80px 20px 20px;
+  margin: 0 auto 17px;
+  background: radial-gradient(circle at 50% 25%, #d4e8ff, #eff6ff 73%);
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #4e9bdd;
+}
+.parcel > svg {
+  filter: drop-shadow(0 7px 0 #b8d5ef55);
+}
+.parcel > span {
+  position: absolute;
+  right: 25px;
+  top: 12px;
+  color: #ff7b00;
+}
+.parcel > span svg {
+  stroke: white;
+  stroke-width: 1.4;
+}
+.intro p {
+  color: #284264;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+}
+.result {
+  margin-top: 25px;
+  border: 1px solid #e3ebf6;
+  border-radius: 14px;
+  background: white;
+  padding: 17px 14px;
+}
+.result h3 {
+  font-size: 17px !important;
+}
+.result > p {
+  font-size: 11px;
+  line-height: 1.8;
+}
+.journey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #e6eef8;
+  border-radius: 10px;
+  background: #f6f9ff;
+  margin: 17px 0;
+}
+.journey > div {
+  padding: 13px;
+}
+.journey > div + div {
+  border-left: 1px solid #e1eafa;
+}
+.journey span {
+  display: block;
+  color: #7d91a8;
+  font-size: 9px;
+  margin-bottom: 5px;
+}
+.journey strong {
+  color: #19395d;
+  font-size: 12px;
+}

@@ -70,17 +70,18 @@ chmodSync(configFile, 0o600);
 chmodSync(keystore, 0o600);
 run(join(root, "android/gradlew"), [
   "--no-daemon",
-  "testReleaseUnitTest",
-  "lintRelease",
+  ...(process.argv.includes("--build-only")
+    ? []
+    : ["testReleaseUnitTest", "lintRelease"]),
   "assembleRelease",
 ]);
-const apk = join(output, "Saran-Connect-1.0.0.apk");
+const apk = join(output, "Saran-Connect-1.1.0.apk");
 copyFileSync(
   join(root, "android/app/build/outputs/apk/release/app-release.apk"),
   apk,
 );
 const digest = createHash("sha256").update(readFileSync(apk)).digest("hex");
-writeFileSync(apk + ".sha256", digest + "  Saran-Connect-1.0.0.apk\n");
+writeFileSync(apk + ".sha256", digest + "  Saran-Connect-1.1.0.apk\n");
 console.log("Signed APK: " + apk);
 console.log(
   "Back up the private signing files securely; updates must use the same key.",

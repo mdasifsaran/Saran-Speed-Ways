@@ -51,7 +51,8 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(16,44,70));
+        root.setBackgroundColor(Color.rgb(250,252,255));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
@@ -59,24 +60,9 @@ public class MainActivity extends Activity {
             } else v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(), insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
             return insets;
         });
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(16),0,dp(8),0);
-        TextView brand = new TextView(this);
-        brand.setText("SARAN CONNECT");
-        brand.setTextColor(Color.WHITE);
-        brand.setTextSize(14);
-        brand.setTypeface(null,android.graphics.Typeface.BOLD);
-        bar.addView(brand,new LinearLayout.LayoutParams(0,dp(48),1));
-        brand.setGravity(Gravity.CENTER_VERTICAL);
-        Button refresh = new Button(this);
-        refresh.setText("↻"); refresh.setTextSize(25); refresh.setTextColor(Color.WHITE);
-        refresh.setBackgroundColor(Color.TRANSPARENT); refresh.setContentDescription("Refresh page");
-        refresh.setOnClickListener(v -> reload());
-        bar.addView(refresh,new LinearLayout.LayoutParams(dp(52),dp(48)));
-        root.addView(bar);
         progress = new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-        root.addView(progress,new LinearLayout.LayoutParams(-1,dp(3)));
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(255,122,0)));
+        root.addView(progress,new LinearLayout.LayoutParams(-1,dp(2)));
         FrameLayout content = new FrameLayout(this);
         root.addView(content,new LinearLayout.LayoutParams(-1,0,1));
         swipe = new SwipeRefreshLayout(this);
@@ -110,7 +96,7 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setSafeBrowsingEnabled(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
-        settings.setUserAgentString(settings.getUserAgentString()+" SaranAndroid/1.0");
+        settings.setUserAgentString(settings.getUserAgentString()+" SaranAndroid/1.1");
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web,false);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
@@ -139,7 +125,7 @@ public class MainActivity extends Activity {
                 swipe.setRefreshing(false); progress.setVisibility(View.GONE);
                 CookieManager.getInstance().flush();
                 if (!loadFailed) errorPanel.setVisibility(View.GONE);
-                if (ENTRY.equals(url) || (BuildConfig.SITE_URL+"/admin/dashboard").equals(url) || (BuildConfig.SITE_URL+"/employee/dashboard").equals(url)) view.clearHistory();
+                if (ENTRY.equals(url) || (BuildConfig.SITE_URL+"/app/dashboard").equals(url) || (BuildConfig.SITE_URL+"/admin/dashboard").equals(url) || (BuildConfig.SITE_URL+"/employee/dashboard").equals(url)) view.clearHistory();
             }
             @Override public void onReceivedError(WebView view,WebResourceRequest request,WebResourceError error) {
                 if (request.isForMainFrame()) showError("Unable to connect.\nCheck your internet connection and try again.");

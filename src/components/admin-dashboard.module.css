@@ -1247,3 +1247,385 @@
     font-size: 22px;
   }
 }
+
+.mobileRecords,
+.mobileUpdateIcon,
+.orderFilters {
+  display: none;
+}
+:global([data-native-app]) .dashboardBody {
+  padding: 16px;
+}
+:global([data-native-app]) .hero {
+  min-height: 154px;
+  padding: 22px 17px;
+  gap: 15px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+:global([data-native-app]) .hero h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+  margin-bottom: 7px;
+}
+:global([data-native-app]) .hero p {
+  font-size: 11px;
+  max-width: 270px;
+}
+:global([data-native-app]) .eyebrow {
+  font-size: 8px;
+  margin-bottom: 9px;
+  letter-spacing: 1.1px;
+}
+:global([data-native-app]) .heroImage {
+  left: 25%;
+  opacity: 0.25;
+}
+:global([data-native-app]) .newBooking {
+  min-height: 42px;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 11px;
+}
+:global([data-native-app]) :global([data-customer-page]) > .hero {
+  display: none;
+}
+:global([data-native-app]) .actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 19px;
+}
+:global([data-native-app]) .actionCard {
+  padding: 10px 3px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  text-align: center;
+}
+:global([data-native-app]) .actionIcon {
+  width: 45px;
+  height: 43px;
+  background: linear-gradient(#e8f2ff, #dbeaff);
+  border: 1px solid #dce9fa;
+  border-radius: 13px;
+  color: #154a7a;
+}
+:global([data-native-app]) .actionIcon svg {
+  width: 22px;
+  height: 22px;
+}
+:global([data-native-app]) .actionCard h2 {
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+  margin: 0;
+}
+:global([data-native-app]) .actionCard p,
+:global([data-native-app]) .actionArrow {
+  display: none;
+}
+:global([data-native-app]) .metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 20px;
+}
+:global([data-native-app]) .metric {
+  padding: 14px 12px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+:global([data-native-app]) .metricHeading {
+  gap: 9px;
+  margin-bottom: 9px;
+}
+:global([data-native-app]) .metricIcon {
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+}
+:global([data-native-app]) .metric h2 {
+  font-size: 10px;
+}
+:global([data-native-app]) .metricValue {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+}
+:global([data-native-app]) .metric p {
+  font-size: 9px;
+  line-height: 1.5;
+}
+:global([data-native-app]) .overviewGrid {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+:global([data-native-app]) .bookingsCard,
+:global([data-native-app]) .shipmentsCard {
+  border-radius: 15px;
+  background: #ffffffb8;
+  box-shadow: 0 4px 13px #183e6810;
+}
+:global([data-native-app]) .cardHeading {
+  padding: 16px 13px;
+}
+:global([data-native-app]) .cardHeading h2,
+:global([data-native-app]) .shipmentsCard h2 {
+  font-size: 17px;
+  letter-spacing: -0.5px;
+}
+:global([data-native-app]) .cardDescription {
+  font-size: 11px;
+}
+:global([data-native-app]) .cardHeading a {
+  font-size: 10px;
+}
+:global([data-native-app]) .shipmentsCard {
+  padding: 18px 14px;
+}
+:global([data-native-app]) .chartLayout {
+  gap: 18px;
+  padding: 20px 0 7px;
+  flex-direction: row;
+}
+:global([data-native-app]) .donut {
+  width: 135px;
+  height: 135px;
+}
+:global([data-native-app]) .legend li {
+  font-size: 10px;
+  gap: 6px;
+}
+:global([data-native-app]) .financial {
+  padding: 17px 14px;
+  border-radius: 14px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+:global([data-native-app]) .financial > div:first-child {
+  flex-basis: 100%;
+}
+:global([data-native-app]) .financial > div:not(:first-child) {
+  flex-basis: 38%;
+}
+:global([data-native-app]) .financial strong {
+  font-size: 16px;
+}
+:global([data-native-app]) .recordNote {
+  font-size: 9px;
+  align-items: flex-start;
+  text-align: center;
+  line-height: 1.7;
+}
+:global([data-native-app]) .recordNote svg {
+  flex-shrink: 0;
+}
+:global([data-native-app]) .trackingCard {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  margin-bottom: 18px;
+}
+:global([data-native-app]) .trackingCard > .cardHeading {
+  display: none;
+}
+:global([data-native-app]) .trackingForm {
+  padding: 0;
+}
+:global([data-native-app]) .trackingForm > form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+:global([data-native-app]) .trackingForm > form input {
+  width: 100%;
+  border-radius: 10px;
+}
+:global([data-native-app]) .trackingForm > form button {
+  width: 100%;
+  border-radius: 10px;
+  min-height: 46px;
+}
+:global([data-native-app]) .empty {
+  padding: 30px 16px;
+}
+:global([data-native-app]) .empty h3 {
+  font-size: 15px;
+}
+:global([data-native-app]) .empty p {
+  font-size: 11px;
+  line-height: 1.8;
+}
+:global([data-native-app]) .customerPagination {
+  font-size: 10px;
+  padding-top: 17px;
+  gap: 12px;
+}
+:global([data-native-app]) .customerPagination a {
+  min-height: 42px;
+  padding: 9px 12px;
+}
+:global([data-native-app]) .updatesList {
+  padding: 0 0 3px;
+}
+:global([data-native-app]) .updateItem {
+  gap: 12px;
+  padding: 15px 12px;
+  border: 1px solid #e5edf7;
+  border-radius: 12px;
+  margin: 0 10px 11px;
+  background: #fff;
+}
+:global([data-native-app]) .updateDot {
+  display: none;
+}
+:global([data-native-app]) .mobileUpdateIcon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  background: #e7f1ff;
+  color: #1771c6;
+  flex-shrink: 0;
+}
+:global([data-native-app]) .updateItem h3 {
+  font-size: 12px;
+}
+:global([data-native-app]) .updateItem p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+:global([data-native-app]) .updateItem time {
+  font-size: 9px;
+}
+:global([data-native-app]) .bookingsTable {
+  min-width: 0;
+}
+:global([data-native-app]) .bookingsTable thead {
+  display: none;
+}
+:global([data-native-app]) .bookingsTable tr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 10px 13px;
+  border-top: 1px solid #e8eff9;
+}
+:global([data-native-app]) .bookingsTable td {
+  display: block;
+  padding: 4px 0;
+  border: 0;
+  font-size: 10px;
+}
+:global([data-native-app]) .bookingsTable td:first-child {
+  grid-column: 1 / -1;
+}
+:global([data-native-app]) .bookingsCard[data-mobile-records] {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+:global([data-native-app]) :global([data-mobile-records]) > .tableScroll {
+  display: none;
+}
+:global([data-native-app]) :global([data-mobile-records]) > .cardHeading {
+  padding: 0 0 14px;
+}
+:global([data-native-app]) .mobileRecords {
+  display: grid;
+  gap: 11px;
+}
+:global([data-native-app]) .mobileRecord {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 13px;
+  border-radius: 13px;
+  border: 1px solid #dfe9f7;
+  background: #fff;
+  box-shadow: 0 3px 8px #143c6610;
+  color: #162c4b;
+}
+:global([data-native-app]) .mobileRecord > div {
+  flex: 1;
+  min-width: 0;
+}
+:global([data-native-app]) .mobileRecord > svg {
+  align-self: center;
+  width: 17px;
+  flex-shrink: 0;
+}
+:global([data-native-app]) .mobileRecord strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+:global([data-native-app]) .mobileRecord .status {
+  padding: 0;
+  background: none !important;
+  font-size: 10px;
+}
+:global([data-native-app]) .mobileRecord p {
+  font-size: 11px;
+  color: #49617e;
+  margin: 5px 0;
+}
+:global([data-native-app]) .mobileRecord small {
+  display: block;
+  font-size: 9px;
+  color: #7a8ea6;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+:global([data-native-app]) .mobileRecordIcon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #ff8000;
+  background: #fff2df;
+}
+:global([data-native-app]) .mobileRecordIcon[data-status="DELIVERED"] {
+  color: #2eaa42;
+  background: #e8f7e7;
+}
+:global([data-native-app]) .mobileRecordIcon[data-status="CANCELLED"] {
+  color: #ec4644;
+  background: #ffeded;
+}
+:global([data-native-app]) .mobileTrackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #1463a1;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 11px;
+  min-height: 28px;
+}
+:global([data-native-app]) .orderFilters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 0 17px;
+}
+:global([data-native-app]) .orderFilters a {
+  white-space: nowrap;
+  padding: 9px 12px;
+  min-height: 37px;
+  background: #edf3fc;
+  color: #183251;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+:global([data-native-app]) .orderFilters a[aria-current="page"] {
+  background: #123f68;
+  color: white;
+}

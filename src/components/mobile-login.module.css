@@ -1,0 +1,101 @@
+.page {
+  min-height: 100dvh;
+  padding: 35px 23px 25px;
+  background:
+    radial-gradient(ellipse at 80% 95%, #eaf3ff, transparent 65%), #fcfdff;
+  color: #0b2146;
+  display: flex;
+  align-items: center;
+}
+.inner {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+.logo {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 34px;
+}
+.page h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 9px;
+  color: #0b2146;
+}
+.description {
+  font-size: 12px;
+  color: #566b86;
+  line-height: 1.65;
+  margin: 0 0 23px;
+}
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 26px;
+}
+.roles button {
+  min-height: 66px;
+  border: 1px solid #e4ebf5;
+  background: #f0f5fd;
+  color: #102c51;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.roles button[aria-pressed="true"] {
+  color: white;
+  border-color: #0d4e7a;
+  background: linear-gradient(135deg, #12608c, #07365c);
+  box-shadow: 0 4px 9px #164d751c;
+}
+.account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 27px;
+  font-size: 11px;
+  color: #526782;
+}
+.account a {
+  color: #f06c0b;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.secure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: #8a9ab0;
+  margin: 23px 0 0;
+}
+.roles button:focus-visible,
+.account a:focus-visible {
+  outline: 3px solid #ff9b34;
+  outline-offset: 3px;
+}
+@media (max-height: 650px) {
+  .page {
+    padding-top: 23px;
+    align-items: flex-start;
+  }
+  .logo {
+    margin-bottom: 23px;
+  }
+  .roles {
+    margin-bottom: 20px;
+  }
+}

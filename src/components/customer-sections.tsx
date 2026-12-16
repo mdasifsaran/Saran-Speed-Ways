@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bell, History, Package } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bell,
+  CheckCircle2,
+  ChevronRight,
+  History,
+  Package,
+  Truck,
+} from "lucide-react";
 import { statusColors, statusLabel } from "./shipment-overview";
 import styles from "./admin-dashboard.module.css";
 
@@ -66,7 +75,7 @@ export function CustomerPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className={styles.dashboard}>
+    <div className={styles.dashboard} data-customer-page="true">
       <section className={styles.hero}>
         <div className={styles.heroImage} aria-hidden="true" />
         <div className={styles.heroCopy}>
@@ -91,7 +100,7 @@ export function CustomerShipments({
   preview?: boolean;
 }) {
   return (
-    <section className={styles.bookingsCard}>
+    <section className={styles.bookingsCard} data-mobile-records="true">
       <div className={styles.cardHeading}>
         <h2>{preview ? "Recent shipments" : "Your shipments"}</h2>
         {preview && (
@@ -99,6 +108,38 @@ export function CustomerShipments({
             View all <ArrowRight size={17} />
           </Link>
         )}
+      </div>
+      <div className={styles.mobileRecords}>
+        {shipments.map((shipment) => (
+          <Link
+            key={shipment.id}
+            href={trackingHref(shipment.lrNumber)}
+            className={styles.mobileRecord}
+          >
+            <span
+              className={styles.mobileRecordIcon}
+              data-status={shipment.booking.status}
+            >
+              {shipment.booking.status === "DELIVERED" ? (
+                <CheckCircle2 size={22} />
+              ) : (
+                <Truck size={22} />
+              )}
+            </span>
+            <div>
+              <strong>{shipment.lrNumber}</strong>
+              <Status value={shipment.booking.status} />
+              <p>
+                {shipment.booking.pickupCity} → {shipment.booking.deliveryCity}
+              </p>
+              <small>
+                {date(shipment.createdAt)}
+                {shipment.booking.demo ? " · DEMO" : ""}
+              </small>
+            </div>
+            <ChevronRight size={18} />
+          </Link>
+        ))}
       </div>
       <div className={styles.tableScroll}>
         <table className={styles.bookingsTable}>
@@ -175,6 +216,9 @@ export function CustomerUpdates({
           {notifications.map((item) => (
             <article className={styles.updateItem} key={item.id}>
               <span className={styles.updateDot} data-read={item.read} />
+              <span className={styles.mobileUpdateIcon}>
+                <Bell size={20} />
+              </span>
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.message}</p>
@@ -201,10 +245,43 @@ export function CustomerBookingHistory({
   bookings: CustomerBooking[];
 }) {
   return (
-    <section className={styles.bookingsCard}>
+    <section className={styles.bookingsCard} data-mobile-records="true">
       <div className={styles.cardHeading}>
         <h2>Your Booking History</h2>
         <History size={22} />
+      </div>
+      <div className={styles.mobileRecords}>
+        {bookings.map((booking) => (
+          <article key={booking.id} className={styles.mobileRecord}>
+            <span
+              className={styles.mobileRecordIcon}
+              data-status={booking.status}
+            >
+              <Package size={22} />
+            </span>
+            <div>
+              <strong>{booking.number}</strong>
+              <Status value={booking.status} />
+              <p>
+                {booking.pickupCity} → {booking.deliveryCity}
+              </p>
+              <small>
+                {booking.packages} packages · {date(booking.createdAt)}
+                {booking.demo ? " · DEMO" : ""}
+              </small>
+              {booking.shipment ? (
+                <Link
+                  href={trackingHref(booking.shipment.lrNumber)}
+                  className={styles.mobileTrackLink}
+                >
+                  Track shipment <ArrowRight size={14} />
+                </Link>
+              ) : (
+                <small>Tracking will appear when a shipment is assigned.</small>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
       <div className={styles.tableScroll}>
         <table className={styles.bookingsTable}>
@@ -274,11 +351,13 @@ export function CustomerPagination({
   page,
   pages,
   total,
+  query,
 }: {
   path: string;
   page: number;
   pages: number;
   total: number;
+  query?: string;
 }) {
   if (!total) return null;
   return (
@@ -288,13 +367,13 @@ export function CustomerPagination({
       </span>
       <div>
         {page > 1 && (
-          <Link href={`${path}?page=${page - 1}`}>
+          <Link href={`${path}?${query ? query + "&" : ""}page=${page - 1}`}>
             <ArrowLeft size={15} />
             Previous
           </Link>
         )}
         {page < pages && (
-          <Link href={`${path}?page=${page + 1}`}>
+          <Link href={`${path}?${query ? query + "&" : ""}page=${page + 1}`}>
             Next
             <ArrowRight size={15} />
           </Link>

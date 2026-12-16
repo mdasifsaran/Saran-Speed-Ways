@@ -1,6 +1,7 @@
 import { PortalLink as Link } from "@/components/portal-link";
 import { resources } from "@/lib/resources";
 import { Package } from "lucide-react";
+import styles from "./native-shell.module.css";
 function format(value: unknown) {
   if (value === null || value === undefined) return "—";
   if (value instanceof Date) return value.toLocaleDateString("en-IN");
@@ -42,8 +43,60 @@ export function RecordTable({
   const cols = Object.keys(items[0])
     .filter((k) => !omitted.includes(k) && k !== "id")
     .slice(0, 7);
+  const hrefFor = (row: Record<string, unknown>) =>
+    ["bookings", "shipments", "support", "quotations", "employees"].includes(
+      module,
+    )
+      ? "/portal/" +
+        (module === "shipments" ? "bookings" : module) +
+        "/" +
+        row.id
+      : editable && module in resources
+        ? "/portal/" + module + "/" + row.id + "/edit"
+        : undefined;
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" data-records-list="true">
+      <div className={styles.recordList}>
+        {items.map((row) => (
+          <article className={styles.recordCard} key={String(row.id)}>
+            <header>
+              <span>
+                <Package size={20} />
+              </span>
+              <strong>
+                {format(
+                  row.number ??
+                    row.name ??
+                    row.lrNumber ??
+                    row.title ??
+                    "Record",
+                )}
+              </strong>
+              {!!row.status && (
+                <span className={"badge " + row.status}>
+                  {format(row.status).replaceAll("_", " ")}
+                </span>
+              )}
+            </header>
+            <dl>
+              {cols
+                .filter(
+                  (key) =>
+                    !["number", "name", "lrNumber", "title", "status"].includes(
+                      key,
+                    ),
+                )
+                .map((key) => (
+                  <div key={key}>
+                    <dt>{key.replace(/([A-Z])/g, " $1")}</dt>
+                    <dd>{format(row[key])}</dd>
+                  </div>
+                ))}
+            </dl>
+            {hrefFor(row) && <Link href={hrefFor(row)!}>View details →</Link>}
+          </article>
+        ))}
+      </div>
       <table>
         <thead>
           <tr>

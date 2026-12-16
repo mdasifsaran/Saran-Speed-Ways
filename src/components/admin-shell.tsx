@@ -5,6 +5,7 @@ import { ArrowUpRight, Bell, ChevronDown, Menu, Truck, X } from "lucide-react";
 import { PortalLink as Link } from "./portal-link";
 import { Logout } from "./forms";
 import styles from "./admin-dashboard.module.css";
+import { NativeShell } from "./native-shell";
 
 export function AdminShell({
   children,
@@ -28,6 +29,12 @@ export function AdminShell({
     .slice(0, 2)
     .map((part) => part[0])
     .join("");
+  if (native)
+    return (
+      <NativeShell user={user} navigation={navigation}>
+        {children}
+      </NativeShell>
+    );
   return (
     <div
       className={styles.shell}
