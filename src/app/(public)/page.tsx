@@ -9,6 +9,8 @@ import { HomeServices } from "@/components/home-services";
 import { PartnerNetwork } from "@/components/partner-network";
 import { ShipmentSteps } from "@/components/shipment-steps";
 import { CapacityIndustries } from "@/components/capacity-industries";
+import { FareCalculator } from "@/components/fare-calculator";
+import fareStyles from "@/components/fare.module.css";
 import {
   ArrowRight,
   Truck,
@@ -17,6 +19,7 @@ import {
   MapPin,
   CalendarDays,
   ChevronRight,
+  Calculator,
 } from "lucide-react";
 import { db } from "@/lib/db";
 import { FAQContact } from "@/components/faq-contact";
@@ -95,8 +98,8 @@ export default async function Home({
                 "From a single parcel to a full truckload, we connect your business with the people and places that matter."}
             </p>
             <div className="hero-actions">
-              <Link className="btn" href="/quote">
-                <Truck size={20} aria-hidden="true" /> Get a Quote{" "}
+              <Link className="btn" href="#estimate-fare">
+                <Truck size={20} aria-hidden="true" /> Estimate Fare{" "}
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link className="btn secondary" href="/booking">
@@ -165,6 +168,31 @@ export default async function Home({
           <span>↗</span>
         </div>
       </div>
+      <section
+        id="estimate-fare"
+        className={fareStyles.homeSection}
+        aria-labelledby="home-fare-title"
+      >
+        <div className="container">
+          <div className={fareStyles.homeHeading}>
+            <div>
+              <span className={fareStyles.eyebrow}>
+                <Calculator size={16} aria-hidden="true" /> Estimate Fare
+              </span>
+              <h2 id="home-fare-title">
+                Know your fare.
+                <br />
+                <em>Plan your next move.</em>
+              </h2>
+            </div>
+            <p>
+              A clear transport estimate, before you book. Choose your vehicle,
+              add the distance and see every charge.
+            </p>
+          </div>
+          <FareCalculator headingLevel={3} />
+        </div>
+      </section>
       <ShipmentEntry
         key={initial + (user?.id ?? "guest")}
         initial={initial}

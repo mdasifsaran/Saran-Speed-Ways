@@ -119,8 +119,8 @@ export async function Header() {
               <UserRound size={19} aria-hidden="true" /> {accountLabel}
             </PublicNavLink>
             {user && <Logout />}
-            <PublicNavLink href="/contact#enquiry" className="btn small">
-              Enquiry <ArrowUpRight size={15} />
+            <PublicNavLink href="/#estimate-fare" className="btn small">
+              Estimate Fare <ArrowUpRight size={15} />
             </PublicNavLink>
           </nav>
           <details className="mobile-menu">
@@ -137,6 +137,7 @@ export async function Header() {
                 ["/contact", "Contact"],
                 ["/tracking", "Track shipment"],
                 ["/contact#enquiry", "Enquiry"],
+                ["/#estimate-fare", "Estimate Fare"],
                 ["/booking", "Book now"],
                 [accountHref, accountLabel],
               ].map(([p, t]) => (

@@ -1,4 +1,4 @@
-import { siteUrl } from "./site-url";
+import { isAllowedOrigin } from "./request-origin";
 import { db } from "./db";
 import { NextResponse } from "next/server";
 export class HttpError extends Error {
@@ -24,9 +24,7 @@ export async function limit(key: string, max = 30) {
     );
 }
 export function sameOrigin(req: Request) {
-  const origin = req.headers.get("origin");
-  if (!origin || origin !== siteUrl())
-    throw new HttpError(403, "Invalid request origin");
+  if (!isAllowedOrigin(req)) throw new HttpError(403, "Invalid request origin");
 }
 export function apiError(e: unknown) {
   if (e instanceof HttpError)

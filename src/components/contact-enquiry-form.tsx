@@ -4,8 +4,15 @@ import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 
 type Field = "name" | "email" | "phone" | "subject" | "message";
 const empty = { name: "", email: "", phone: "", subject: "", message: "" };
-export function ContactEnquiryForm() {
-  const [values, setValues] = useState(empty),
+export function ContactEnquiryForm({
+  initialMessage = "",
+  initialSubject = "",
+}: { initialMessage?: string; initialSubject?: string } = {}) {
+  const [values, setValues] = useState({
+      ...empty,
+      message: initialMessage,
+      subject: initialSubject,
+    }),
     [errors, setErrors] = useState<Partial<Record<Field, string>>>({}),
     [pending, setPending] = useState(false),
     [error, setError] = useState(""),

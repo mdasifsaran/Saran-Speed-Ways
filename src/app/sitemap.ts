@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "services",
     "contact",
+    "quote",
     "faq",
     "blog",
     ...Object.keys(publicPages),

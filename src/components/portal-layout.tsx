@@ -28,6 +28,7 @@ const links = [
   ["bookings", "Bookings", ClipboardList],
   ["shipments", "Shipments", Package],
   ["quotations", "Quotations", FileText],
+  ["fare-settings", "Fare settings", Receipt],
   ["customers", "Customers", Users],
   ["vehicles", "Vehicles", Truck],
   ["drivers", "Drivers", Users],

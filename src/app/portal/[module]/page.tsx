@@ -8,6 +8,8 @@ import { Dashboard } from "@/components/dashboard";
 import { RecordTable } from "@/components/record-table";
 import { roles, can } from "@/lib/permissions";
 import { SimpleForm } from "@/components/forms";
+import { FareSettingsForm } from "@/components/fare-settings";
+import { readFareSettings } from "@/lib/fare-store";
 export default async function Page({
   params,
   searchParams,
@@ -18,6 +20,22 @@ export default async function Page({
   const { module } = await params,
     user = await requirePortalUser();
   if (module === "dashboard") return <Dashboard user={user} />;
+  if (module === "fare-settings") {
+    await authorizePage("fare-settings");
+    return (
+      <>
+        <div className="page-intro">
+          <span className="section-label">Pricing controls</span>
+          <h1 className="page-title">Fare settings</h1>
+          <p className="muted">
+            Set kilometre rates and extra charges. Saved changes apply to new
+            estimates immediately; existing quotations remain unchanged.
+          </p>
+        </div>
+        <FareSettingsForm initial={await readFareSettings()} />
+      </>
+    );
+  }
   if (module === "profile")
     return (
       <>
