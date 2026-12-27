@@ -17,6 +17,35 @@ const request = (
     headers: { ...(origin ? { origin } : {}), ...headers },
   });
 describe("form request origins", () => {
+  it.each(["https://saranspeedways.in", "https://www.saranspeedways.in"])(
+    "accepts the public domain %s with stale hosting configuration",
+    (origin) => {
+      const req = request(origin, `${origin}/api/contact`);
+      expect(
+        isAllowedOrigin(req, {
+          NODE_ENV: "production",
+          NEXTAUTH_URL: "https://saran-speed-ways.vercel.app",
+        }),
+      ).toBe(true);
+      expect(
+        isAllowedOrigin(req, {
+          NODE_ENV: "production",
+          NEXTAUTH_URL: "http://localhost:3000",
+        }),
+      ).toBe(true);
+      expect(isAllowedOrigin(req, { NODE_ENV: "production" })).toBe(true);
+    },
+  );
+  it.each([
+    "https://saranspeedways.in.evil.example",
+    "https://evil-saranspeedways.in",
+    "https://other.saranspeedways.in",
+    "http://saranspeedways.in",
+    "https://saranspeedways.in:8443",
+    "https://saranspeedways.in@evil.example",
+  ])("does not extend trust to a lookalike origin %s", (origin) => {
+    expect(isAllowedOrigin(request(origin), env)).toBe(false);
+  });
   it.each([
     "https://transport.example",
     "https://transport.vercel.app",

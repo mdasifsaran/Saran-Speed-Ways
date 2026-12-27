@@ -1,5 +1,12 @@
 import { siteUrl } from "./site-url";
 
+// The business's public domains must work even if a hosting provider still
+// has NEXTAUTH_URL set to an older Vercel deployment or localhost.
+const publicOrigins = [
+  "https://saranspeedways.in",
+  "https://www.saranspeedways.in",
+];
+
 function originOf(value: string) {
   try {
     const url = new URL(value);
@@ -22,8 +29,8 @@ export function isAllowedOrigin(
   const raw = req.headers.get("origin");
   const origin = raw ? originOf(raw) : null;
   if (!origin) return false;
-  const allowed = new Set([siteUrl(env)]);
-  // All production aliases come from deployment configuration, never Host headers.
+  const allowed = new Set([...publicOrigins, siteUrl(env)]);
+  // Additional production aliases come from deployment configuration, never Host headers.
   if (env.VERCEL === "1") {
     for (const host of [env.VERCEL_URL, env.VERCEL_PROJECT_PRODUCTION_URL]) {
       const value = host ? originOf(`https://${host}`) : null;
