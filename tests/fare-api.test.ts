@@ -77,6 +77,30 @@ describe("fare API", () => {
       route: "A → B",
     });
   });
+  it("includes a validated customer handling estimate while preserving the server transport rate", async () => {
+    const response = await POST(
+      request({
+        vehicleId: "standard",
+        distance: 100,
+        handlingCharge: 125.5,
+        perKm: 1,
+        total: 1,
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      distanceCharge: 1000,
+      handlingCharge: 125.5,
+      total: 1125.5,
+    });
+    expect(
+      (
+        await POST(
+          request({ vehicleId: "standard", distance: 100, handlingCharge: -1 }),
+        )
+      ).status,
+    ).toBe(400);
+  });
   it("rejects missing routes, invalid distances and disabled calculation", async () => {
     mocks.findFirst.mockResolvedValue(null);
     expect(

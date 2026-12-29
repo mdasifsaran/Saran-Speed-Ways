@@ -597,3 +597,525 @@
     transition: none;
   }
 }
+
+/* Public fare calculator; scoped to keep the admin rate editor unchanged. */
+.experience {
+  --fare-ink: #201357;
+  --fare-accent: #4824bd;
+  border: 1px solid #dedbec;
+  border-radius: 24px;
+  background: #f6f4fc;
+  box-shadow: 0 18px 60px #2618520c;
+  overflow: hidden;
+}
+.calculatorHero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  position: relative;
+  isolation: isolate;
+  min-height: 258px;
+  background: linear-gradient(115deg, #171445 0%, #302073 65%, #55439a 100%);
+  color: #fff;
+}
+.heroCopy {
+  padding: 32px 0 36px 34px;
+  z-index: 1;
+}
+.heroBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.heroBrand svg {
+  color: #ffa343;
+}
+.heroServices {
+  font-size: 11px;
+  color: #d2cbea;
+  margin: 7px 0 30px;
+}
+.heroCopy h2,
+.heroCopy h3 {
+  color: #fff;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.3px;
+  margin: 0 0 12px;
+}
+.heroTagline {
+  color: #eee8ff;
+  font-size: clamp(13px, 1.4vw, 17px);
+  margin: 0;
+}
+.heroTagline::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 72px;
+  background: #ff9a33;
+  margin-top: 18px;
+  border-radius: 6px;
+}
+.heroArt {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.heroArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #302073 0%, transparent 55%),
+    linear-gradient(0deg, #302073 0%, transparent 45%);
+}
+.heroArt img {
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: luminosity;
+  opacity: 0.8;
+}
+.heroArt > span {
+  position: absolute;
+  bottom: 24px;
+  right: 25px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  background: #231958aa;
+  font-size: 10px;
+}
+.experience .layout {
+  margin: 22px;
+  grid-template-columns: 1.13fr 1fr;
+  align-items: start;
+  gap: 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.experience .layout > .panel {
+  border: 1px solid #e3deef;
+  border-radius: 16px;
+  padding: 25px;
+}
+.experience .layout > .summary {
+  background: #fff;
+  position: sticky;
+  top: 115px;
+}
+.experience .panelTitle {
+  color: var(--fare-ink);
+  font-size: 19px;
+}
+.experience .panelIcon {
+  background: #f0ebff;
+  border-color: #e4dcfc;
+  color: var(--fare-accent);
+}
+.stepBadge {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #8a80a1;
+  white-space: nowrap;
+}
+.locationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fieldLabel svg {
+  color: var(--fare-accent);
+  flex-shrink: 0;
+}
+.experience .calculatorFields input:not([type="checkbox"]),
+.experience .calculatorFields select {
+  border-color: #ded9eb;
+  background: #fff;
+  font-size: 13px;
+  padding-left: 12px;
+}
+.experience .calculatorFields input:not([type="number"]) {
+  padding-right: 12px;
+}
+.experience .calculatorFields input:focus,
+.experience .calculatorFields select:focus {
+  border-color: #7958ce;
+  box-shadow: 0 0 0 3px #7958ce18;
+}
+.experience .calculatorFields input[readonly] {
+  background: #f0edf7;
+  color: #645a7d;
+}
+.weightInput {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px;
+}
+.weightInput input {
+  border-radius: 9px 0 0 9px;
+}
+.experience .weightInput input {
+  padding-right: 8px;
+}
+.experience .weightInput select {
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+  padding: 10px 8px;
+  appearance: auto;
+  background: #f6f3fc;
+}
+.autoBadge {
+  color: #21744e;
+  background: #e9f6ee;
+  border-radius: 5px;
+  font-size: 9px;
+  padding: 3px 6px;
+  margin-left: auto;
+}
+.optional {
+  color: #8a8199;
+  font-weight: 400;
+  margin-left: 6px;
+  font-size: 10px;
+}
+.customHandling {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.experience .check input[type="checkbox"] {
+  accent-color: var(--fare-accent);
+}
+.experience .handlingOptions .check:has(input:checked) {
+  border-color: #a994db;
+  background: #f6f2ff;
+}
+.experience .handlingOptions .check:has(input:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+.experience .calculateButton {
+  background: linear-gradient(120deg, #5929cf, #301781);
+  min-height: 54px;
+  font-size: 15px;
+  box-shadow: 0 5px 14px #4824bd24;
+}
+.experience .calculateButton:hover {
+  background: #382080;
+}
+.experience .summaryHeader {
+  padding: 0 0 20px;
+  border-bottom: 1px solid #e7e1f0;
+  color: var(--fare-accent);
+  justify-content: flex-start;
+}
+.experience .summaryHeader .estimateBadge {
+  margin-left: auto;
+  border: 0;
+  background: #f4f0fa;
+  color: #8a80a1;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.experience .fareTotal {
+  background: linear-gradient(115deg, #efebff, #e2daf8);
+  color: var(--fare-ink);
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+}
+.experience .fareTotal > span,
+.experience .fareTotal > small {
+  color: #6b5c8c;
+}
+.experience .fareTotal > strong {
+  font-size: clamp(32px, 3.8vw, 50px);
+  font-weight: 800;
+}
+.previewTotal strong span {
+  font-size: 32px;
+  font-weight: 500;
+}
+.experience .breakdownTitle {
+  text-align: center;
+  color: var(--fare-ink);
+  font-size: 15px;
+  margin: 22px 0 12px;
+}
+.experience .breakdown > div {
+  padding: 13px 0;
+  font-size: 12px;
+}
+.experience .breakdown dt {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #5d5374;
+}
+.experience .breakdown dt svg {
+  color: var(--fare-accent);
+  flex-shrink: 0;
+}
+.experience .breakdown dd {
+  color: var(--fare-ink);
+}
+.experience .breakdown .totalRow {
+  margin-top: 12px;
+  padding: 15px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #eee8fc;
+  font-weight: 700;
+}
+.experience .totalRow dt {
+  color: var(--fare-ink);
+}
+.experience .totalRow dd {
+  font-size: 16px;
+}
+.rateDetails {
+  margin-top: 16px;
+  font-size: 11px;
+  color: #75698b;
+}
+.rateDetails summary {
+  cursor: pointer;
+  padding: 3px 0;
+}
+.rateDetails summary:focus-visible {
+  outline: 2px solid var(--fare-accent);
+  outline-offset: 3px;
+}
+.experience .rateDetails .breakdown > div {
+  font-size: 11px;
+  padding: 7px 0;
+}
+.routeSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 4px;
+  color: var(--fare-ink);
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.routeSummary svg {
+  flex-shrink: 0;
+}
+.experience .enquiry summary,
+.bookPlaceholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 10px;
+  background: #148344;
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 750;
+}
+.experience .enquiry summary:hover {
+  background: #106b38;
+}
+.experience .enquiry summary:focus-visible {
+  outline: 3px solid #4824bd;
+}
+.bookPlaceholder {
+  margin: 22px 0 10px;
+  background: #e4eee6;
+  color: #6b8271;
+  cursor: not-allowed;
+}
+.summaryAssurance {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  border-top: 1px solid #eee8f4;
+  margin-top: 28px;
+  padding-top: 22px;
+  color: #7a6b93;
+}
+.summaryAssurance > svg {
+  flex-shrink: 0;
+  color: #6b53a2;
+}
+.summaryAssurance strong {
+  font-size: 12px;
+  color: #4b3c65;
+}
+.summaryAssurance p {
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 6px 0 0;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 23px 28px;
+  background: #21164d;
+  color: #fff;
+  gap: 20px;
+}
+.benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-right: 1px solid #ffffff24;
+  padding-right: 12px;
+}
+.benefits > div:last-child {
+  border: 0;
+}
+.benefits svg {
+  flex-shrink: 0;
+  color: #c7b7f7;
+}
+.benefits strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+}
+.benefits small {
+  display: block;
+  font-size: 10px;
+  color: #bdb1d7;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+@media (max-width: 1100px) {
+  .experience .layout {
+    gap: 14px;
+    margin: 16px;
+  }
+  .experience .layout > .panel {
+    padding: 20px;
+  }
+  .stepBadge {
+    display: none;
+  }
+  .locationGrid {
+    grid-template-columns: 1fr;
+  }
+  .experience .summaryHeader .estimateBadge {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .experience {
+    border-radius: 18px;
+  }
+  .calculatorHero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .heroCopy {
+    padding: 28px 24px;
+  }
+  .heroCopy h2,
+  .heroCopy h3 {
+    font-size: 30px;
+    max-width: 320px;
+  }
+  .heroServices {
+    max-width: 230px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+  .heroArt {
+    position: absolute;
+    inset: 0 0 0 35%;
+    z-index: -1;
+    opacity: 0.26;
+  }
+  .heroArt > span {
+    display: none;
+  }
+  .experience .layout {
+    grid-template-columns: 1fr;
+  }
+  .experience .layout > .summary {
+    position: static;
+  }
+  .locationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .experience .calculatorFields input:not([type="checkbox"]),
+  .experience .calculatorFields select {
+    font-size: 16px;
+  }
+  .benefits {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+    padding: 24px;
+  }
+  .benefits > div {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 480px) {
+  .experience .layout {
+    margin: 10px;
+    gap: 10px;
+  }
+  .experience .layout > .panel {
+    padding: 20px 16px;
+  }
+  .locationGrid {
+    grid-template-columns: 1fr;
+  }
+  .heroBrand {
+    font-size: 16px;
+  }
+  .heroCopy {
+    padding: 25px 20px;
+  }
+  .heroCopy h2,
+  .heroCopy h3 {
+    font-size: 28px;
+  }
+  .heroTagline {
+    font-size: 12px;
+  }
+  .benefits {
+    padding: 22px 18px;
+    gap: 20px 12px;
+  }
+  .benefits > div {
+    gap: 8px;
+  }
+  .benefits strong {
+    font-size: 11px;
+  }
+  .benefits small {
+    font-size: 9px;
+  }
+  .benefits svg {
+    width: 21px;
+  }
+}

@@ -56,6 +56,7 @@ export async function POST(req: Request) {
       {
         loading: input.loading,
         unloading: input.unloading,
+        handlingCharge: input.handlingCharge,
         toll: route ? Number(route.toll) : 0,
       },
     );

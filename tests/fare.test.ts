@@ -111,6 +111,52 @@ describe("fare calculations", () => {
       total: 40.54,
     });
   });
+  it("replaces standard handling with the combined estimate before tax", () => {
+    const settings = {
+      ...defaultFareSettings,
+      taxPercent: 5,
+      vehicles: [
+        { ...defaultFareSettings.vehicles[0], loading: 100, unloading: 50 },
+      ],
+    };
+    expect(
+      calculateFare(settings, "standard", 10, {
+        loading: true,
+        unloading: true,
+        handlingCharge: 80.25,
+        toll: 20,
+      }),
+    ).toMatchObject({
+      loading: 0,
+      unloading: 0,
+      handlingCharge: 80.25,
+      subtotal: 200.25,
+      tax: 10.01,
+      total: 210.26,
+    });
+    expect(
+      calculateFare(settings, "standard", 10, {
+        loading: true,
+        unloading: true,
+        handlingCharge: 0,
+      }).total,
+    ).toBe(105);
+  });
+  it.each([-1, 1000001, 0.001, NaN, Infinity])(
+    "rejects invalid custom handling %s",
+    (handlingCharge) => {
+      expect(
+        fareRequestSchema.safeParse({
+          vehicleId: "standard",
+          distance: 10,
+          handlingCharge,
+        }).success,
+      ).toBe(false);
+      expect(() =>
+        calculateFare(defaultFareSettings, "standard", 10, { handlingCharge }),
+      ).toThrow();
+    },
+  );
   it.each([0, -1, 10001, NaN, Infinity, 0.001])(
     "rejects invalid distance %s",
     (distance) => {

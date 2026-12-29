@@ -4159,21 +4159,40 @@ body:has(.hero-cinematic) .motion-marquee span {
   line-height: 1.85;
   margin: 0 0 20px;
 }
-.site-footer-email {
+.site-footer-contacts {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.site-footer-contact {
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
+  min-height: 44px;
   gap: 10px;
   color: #f3fafc;
   font-size: 12px;
   line-height: 1.7;
 }
-.site-footer-email svg {
+.site-footer-contact svg {
   flex-shrink: 0;
   color: #ff8616;
   margin-top: 1px;
 }
-.site-footer-email span {
+.site-footer-contact span {
   overflow-wrap: anywhere;
+}
+.site-footer-contact:hover {
+  color: #ffb363;
+}
+.site-footer-contact:focus-visible {
+  outline: 2px solid #ff8616;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.site-footer-phone span {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .site-footer-column h2 {
   position: relative;
@@ -4298,7 +4317,7 @@ body:has(.hero-cinematic) .motion-marquee span {
   .site-footer-brand > p {
     font-size: 12px;
   }
-  .site-footer-email {
+  .site-footer-contact {
     font-size: 11px;
     gap: 7px;
   }
@@ -4342,7 +4361,7 @@ body:has(.hero-cinematic) .motion-marquee span {
   .site-footer-all {
     font-size: 13px;
   }
-  .site-footer-email {
+  .site-footer-contact {
     font-size: 12px;
   }
   .site-footer-bottom {

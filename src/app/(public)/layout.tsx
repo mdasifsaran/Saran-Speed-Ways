@@ -1,4 +1,5 @@
 import { Header, Footer } from "@/components/public-layout";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { nativeAppRequest } from "@/lib/mobile";
 export default async function Layout({
   children,
@@ -11,6 +12,7 @@ export default async function Layout({
       <Header />
       <main>{children}</main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

@@ -1,0 +1,99 @@
+.button {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #128c4e;
+  color: #fff;
+  box-shadow:
+    0 6px 22px #064e3b38,
+    0 2px 5px #00000012;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.icon {
+  width: 31px;
+  height: 31px;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #08743e;
+  color: #fff;
+  box-shadow: 0 8px 28px #064e3b4d;
+}
+
+.button:focus-visible {
+  outline: 3px solid #17314d;
+  outline-offset: 4px;
+}
+
+.tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 11px 15px;
+  border: 1px solid #e2e8e5;
+  border-radius: 10px;
+  background: #fff;
+  color: #174333;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px #17314d12;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(5px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 160ms ease;
+}
+
+.button:focus-visible .tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+  .button:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .button {
+    width: 54px;
+    height: 54px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .tooltip {
+    transition: none;
+  }
+}

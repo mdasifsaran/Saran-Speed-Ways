@@ -92,6 +92,7 @@ export const fareRequestSchema = z
     distance: distanceSchema.optional(),
     loading: z.boolean().default(false),
     unloading: z.boolean().default(false),
+    handlingCharge: money.optional(),
   })
   .refine((v) => v.routeId || v.distance !== undefined, {
     message: "Choose a route or enter the distance.",
@@ -108,7 +109,12 @@ export function calculateFare(
   settings: FareSettings,
   vehicleId: string,
   distance: number,
-  options: { loading?: boolean; unloading?: boolean; toll?: number } = {},
+  options: {
+    loading?: boolean;
+    unloading?: boolean;
+    toll?: number;
+    handlingCharge?: number;
+  } = {},
 ) {
   const config = fareSettingsSchema.parse(settings);
   const km = distanceSchema.parse(distance);
@@ -123,11 +129,23 @@ export function calculateFare(
     0,
     paise(vehicle.minimumFare) - base - distanceCharge,
   );
-  const loading = options.loading ? paise(vehicle.loading) : 0;
-  const unloading = options.unloading ? paise(vehicle.unloading) : 0;
+  const handlingCharge =
+    options.handlingCharge === undefined
+      ? null
+      : paise(money.parse(options.handlingCharge));
+  const loading =
+    handlingCharge === null && options.loading ? paise(vehicle.loading) : 0;
+  const unloading =
+    handlingCharge === null && options.unloading ? paise(vehicle.unloading) : 0;
   const toll = paise(money.parse(options.toll ?? 0));
   const subtotal =
-    base + distanceCharge + minimumAdjustment + loading + unloading + toll;
+    base +
+    distanceCharge +
+    minimumAdjustment +
+    loading +
+    unloading +
+    (handlingCharge ?? 0) +
+    toll;
   const tax = Math.round((subtotal * config.taxPercent) / 100);
   return {
     vehicle: vehicle.name,
@@ -139,6 +157,7 @@ export function calculateFare(
     minimumAdjustment: minimumAdjustment / 100,
     loading: loading / 100,
     unloading: unloading / 100,
+    handlingCharge: handlingCharge === null ? null : handlingCharge / 100,
     toll: toll / 100,
     subtotal: subtotal / 100,
     taxPercent: config.taxPercent,

@@ -19,7 +19,6 @@ import {
   MapPin,
   CalendarDays,
   ChevronRight,
-  Calculator,
 } from "lucide-react";
 import { db } from "@/lib/db";
 import { FAQContact } from "@/components/faq-contact";
@@ -171,26 +170,10 @@ export default async function Home({
       <section
         id="estimate-fare"
         className={fareStyles.homeSection}
-        aria-labelledby="home-fare-title"
+        aria-label="Estimate fare calculator"
       >
         <div className="container">
-          <div className={fareStyles.homeHeading}>
-            <div>
-              <span className={fareStyles.eyebrow}>
-                <Calculator size={16} aria-hidden="true" /> Estimate Fare
-              </span>
-              <h2 id="home-fare-title">
-                Know your fare.
-                <br />
-                <em>Plan your next move.</em>
-              </h2>
-            </div>
-            <p>
-              A clear transport estimate, before you book. Choose your vehicle,
-              add the distance and see every charge.
-            </p>
-          </div>
-          <FareCalculator headingLevel={3} />
+          <FareCalculator />
         </div>
       </section>
       <ShipmentEntry

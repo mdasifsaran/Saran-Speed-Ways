@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { services } from "@/lib/content";
 
 const companyLinks = [
@@ -81,13 +81,23 @@ export function Footer() {
               <br />
               Every load. Every journey.
             </p>
-            <a
-              className="site-footer-email"
-              href="mailto:contact@saranspeedways.com"
-            >
-              <Mail size={21} aria-hidden="true" />
-              <span>contact@saranspeedways.com</span>
-            </a>
+            <div className="site-footer-contacts">
+              <a
+                className="site-footer-contact site-footer-email"
+                href="mailto:contact@saranspeedways.in"
+              >
+                <Mail size={21} aria-hidden="true" />
+                <span>contact@saranspeedways.in</span>
+              </a>
+              <a
+                className="site-footer-contact site-footer-phone"
+                href="tel:+918481808178"
+                aria-label="Call Saran Speed Ways at +91 84818 08178"
+              >
+                <Phone size={21} aria-hidden="true" />
+                <span>+91 84818 08178</span>
+              </a>
+            </div>
           </div>
           <nav
             className="site-footer-column"

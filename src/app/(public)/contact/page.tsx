@@ -8,6 +8,7 @@ import {
   Mail,
   MapPin,
   MessagesSquare,
+  Phone,
 } from "lucide-react";
 import { ContactEnquiryForm } from "@/components/contact-enquiry-form";
 import {
@@ -77,13 +78,23 @@ export default function ContactPage() {
               description="Share the details and give our operations team a clear starting point. We can help you explore service options and the information needed for a transport plan."
             />
             <div className="contact-channel-list">
-              <a href="mailto:contact@saranspeedways.com">
+              <a href="tel:+918481808178">
+                <span className="marketing-icon">
+                  <Phone size={23} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>Call our team</strong>
+                  <small>+91 84818 08178</small>
+                </span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a href="mailto:contact@saranspeedways.in">
                 <span className="marketing-icon">
                   <Mail size={23} />
                 </span>
                 <span>
                   <strong>Email our team</strong>
-                  <small>contact@saranspeedways.com</small>
+                  <small>contact@saranspeedways.in</small>
                 </span>
                 <ArrowRight size={18} />
               </a>
